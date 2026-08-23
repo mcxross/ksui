@@ -15,7 +15,7 @@
  */
 package xyz.mcxross.ksui.internal
 
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.Result
@@ -26,14 +26,16 @@ import xyz.mcxross.ksui.generated.ResolveNameServiceNamesQuery
 internal suspend fun resolveNameServiceAddress(
   config: SuiConfig,
   domain: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<ResolveNameServiceAddressQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(ResolveNameServiceAddressQuery(domain)) }.toResult()
+  handleQuery { runtime.client(config).query(ResolveNameServiceAddressQuery(domain)) }.toResult()
 
 internal suspend fun resolveNameServiceNames(
   config: SuiConfig,
   address: AccountAddress,
   limit: Int? = null,
   cursor: String? = null,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<ResolveNameServiceNamesQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(ResolveNameServiceNamesQuery(address.toString())) }
+  handleQuery { runtime.client(config).query(ResolveNameServiceNamesQuery(address.toString())) }
     .toResult()

@@ -21,6 +21,12 @@ import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.StructTag
 import xyz.mcxross.ksui.core.model.TypeTag
 
+private fun StructTag.isPureStruct(): Boolean =
+  (address == AccountAddress.fromString("0x1") &&
+    ((module == "string" && name == "String") ||
+      (module == "ascii" && name == "String"))) ||
+    (address == AccountAddress.fromString("0x2") && module == "object" && name == "ID")
+
 fun isPure(type: TypeTag): Boolean {
   return when (type) {
     is TypeTag.Bool,
@@ -35,13 +41,7 @@ fun isPure(type: TypeTag): Boolean {
 
     is TypeTag.Vector -> isPure(type.elementType)
 
-    is TypeTag.Struct ->
-      when (type.tag.toString()) {
-        "0x1::string::String",
-        "0x1::ascii::String",
-        "0x2::object::ID" -> true
-        else -> false
-      }
+    is TypeTag.Struct -> type.tag.isPureStruct()
   }
 }
 
@@ -77,10 +77,14 @@ private fun bcsEncodePureValue(type: TypeTag, value: Any): ByteArray {
     is TypeTag.U256 -> output.addAll(bcs.encodeToByteArray(value as UByteArray))
     is TypeTag.Address -> output.addAll(AccountAddress.fromString(value.toString()).data)
     is TypeTag.Struct -> {
-      when (type.tag.toString()) {
-        "0x1::string::String",
-        "0x1::ascii::String" -> output.addAll(bcs.encodeToByteArray(value as String))
-        "0x2::object::ID" -> output.addAll(bcs.encodeToByteArray(value as String))
+      when {
+        type.tag.address == AccountAddress.fromString("0x1") &&
+          type.tag.name == "String" &&
+          type.tag.module in setOf("string", "ascii") ->
+          output.addAll(bcs.encodeToByteArray(value as String))
+        type.tag.address == AccountAddress.fromString("0x2") &&
+          type.tag.module == "object" &&
+          type.tag.name == "ID" -> output.addAll(bcs.encodeToByteArray(value as String))
         else ->
           throw IllegalArgumentException(
             "Cannot serialize non-pure struct ${type.tag} as a pure value."

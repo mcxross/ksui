@@ -82,7 +82,7 @@ object TransactionInputListSerializer : KSerializer<List<DataTransactionInput>> 
       when (val type = jsonObject["objectType"]?.jsonPrimitive?.content) {
         "immOrOwnedObject" ->
           DataTransactionInput.DtiImmOrOwnedObject(
-            type = type,
+            type = jsonObject["type"]?.jsonPrimitive?.content ?: "object",
             objectType = jsonObject["objectType"]?.jsonPrimitive?.content!!,
             objectId = jsonObject["objectId"]?.jsonPrimitive?.content!!,
             version = jsonObject["version"]?.jsonPrimitive?.long!!,
@@ -90,7 +90,7 @@ object TransactionInputListSerializer : KSerializer<List<DataTransactionInput>> 
           )
         "sharedObject" ->
           DataTransactionInput.DtiSharedObject(
-            type = type,
+            type = jsonObject["type"]?.jsonPrimitive?.content ?: "object",
             objectType = jsonObject["objectType"]?.jsonPrimitive?.content!!,
             objectId = jsonObject["objectId"]?.jsonPrimitive?.content!!,
             initialSharedVersion = jsonObject["initialSharedVersion"]?.jsonPrimitive?.long!!,

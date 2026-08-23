@@ -17,7 +17,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.CheckpointId
 import xyz.mcxross.ksui.core.model.RawQuery
@@ -37,32 +37,37 @@ import xyz.mcxross.ksui.generated.PaginateEpochValidatorsQuery
 suspend inline fun <reified T> query(config: SuiConfig, query: RawQuery) {}
 
 internal suspend fun getChainIdentifier(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetChainIdentifierQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetChainIdentifierQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetChainIdentifierQuery()) }.toResult()
 
 internal suspend fun getReferenceGasPrice(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetReferenceGasPriceQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetReferenceGasPriceQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetReferenceGasPriceQuery()) }.toResult()
 
 internal suspend fun getCurrentEpoch(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCurrentEpochQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetCurrentEpochQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetCurrentEpochQuery()) }.toResult()
 
 internal suspend fun getLatestCheckpointSequenceNumber(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetLatestCheckpointSequenceNumberQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetLatestCheckpointSequenceNumberQuery()) }
+  handleQuery { runtime.client(config).query(GetLatestCheckpointSequenceNumberQuery()) }
     .toResult()
 
 internal suspend fun getCheckpoint(
   config: SuiConfig,
   id: CheckpointId?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCheckpointQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(GetCheckpointQuery(Optional.presentIfNotNull(id?.sequenceNumber)))
     }
     .toResult()
@@ -73,9 +78,10 @@ internal suspend fun getCheckpoints(
   before: String?,
   last: Int?,
   after: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCheckpointsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetCheckpointsQuery(
             first = Optional.presentIfNotNull(first),
@@ -88,16 +94,18 @@ internal suspend fun getCheckpoints(
     .toResult()
 
 internal suspend fun getLatestSuiSystemState(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetLatestSuiSystemStateQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetLatestSuiSystemStateQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetLatestSuiSystemStateQuery()) }.toResult()
 
 internal suspend fun getProtocolConfig(
   config: SuiConfig,
   protocolVersion: Int?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetProtocolConfigQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(GetProtocolConfigQuery(protocolVersion = Optional.presentIfNotNull(protocolVersion)))
     }
     .toResult()
@@ -106,9 +114,10 @@ internal suspend fun paginateCheckpointTransactionBlocks(
   config: SuiConfig,
   id: CheckpointId?,
   after: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateCheckpointTransactionBlocksQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           PaginateCheckpointTransactionBlocksQuery(
             sequenceNumber = Optional.presentIfNotNull(id?.toGenerated()),
@@ -122,9 +131,10 @@ internal suspend fun paginateEpochValidators(
   config: SuiConfig,
   id: Long,
   after: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateEpochValidatorsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(PaginateEpochValidatorsQuery(id, after = Optional.presentIfNotNull(after)))
     }
     .toResult()

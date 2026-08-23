@@ -16,7 +16,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.SuiConfig
@@ -33,9 +33,10 @@ internal suspend fun getMoveFunctionArgTypes(
   packageId: String,
   module: String,
   function: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetMoveFunctionArgTypesQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config).query(GetMoveFunctionArgTypesQuery(packageId, module, function))
+      runtime.client(config).query(GetMoveFunctionArgTypesQuery(packageId, module, function))
     }
     .toResult()
 
@@ -44,9 +45,10 @@ internal suspend fun getNormalizedMoveFunction(
   packageId: Any,
   module: String,
   function: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config).query(GetNormalizedMoveFunctionQuery(packageId, module, function))
+      runtime.client(config).query(GetNormalizedMoveFunctionQuery(packageId, module, function))
     }
     .toResult()
 
@@ -54,17 +56,19 @@ internal suspend fun getNormalizedMoveModule(
   config: SuiConfig,
   packageId: Any,
   module: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetNormalizedMoveModuleQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetNormalizedMoveModuleQuery(packageId, module)) }
+  handleQuery { runtime.client(config).query(GetNormalizedMoveModuleQuery(packageId, module)) }
     .toResult()
 
 internal suspend fun getNormalizedMoveModulesByPackage(
   config: SuiConfig,
   packageId: String,
   cursor: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetNormalizedMoveModulesByPackageQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(GetNormalizedMoveModulesByPackageQuery(packageId, Optional.presentIfNotNull(cursor)))
     }
     .toResult()
@@ -74,17 +78,19 @@ internal suspend fun getNormalizedMoveStruct(
   packageId: Any,
   module: String,
   struct: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetNormalizedMoveStructQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config).query(GetNormalizedMoveStructQuery(packageId, module, struct))
+      runtime.client(config).query(GetNormalizedMoveStructQuery(packageId, module, struct))
     }
     .toResult()
 
 internal suspend fun getTypeLayout(
   config: SuiConfig,
   type: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetTypeLayoutQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetTypeLayoutQuery(type)) }.toResult()
+  handleQuery { runtime.client(config).query(GetTypeLayoutQuery(type)) }.toResult()
 
 internal suspend fun paginateMoveModuleLists(
   config: SuiConfig,
@@ -98,9 +104,10 @@ internal suspend fun paginateMoveModuleLists(
   afterStructs: String?,
   afterFunctions: String?,
   afterEnums: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateMoveModuleListsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           PaginateMoveModuleListsQuery(
             packageId,

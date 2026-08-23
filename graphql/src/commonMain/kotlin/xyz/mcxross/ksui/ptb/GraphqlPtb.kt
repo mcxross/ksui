@@ -2,6 +2,7 @@ package xyz.mcxross.ksui.ptb
 
 import xyz.mcxross.ksui.Sui
 import xyz.mcxross.ksui.SuiKit
+import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.ObjectDataOptions
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.ptb.Argument
@@ -13,16 +14,41 @@ import xyz.mcxross.ksui.core.ptb.PtbDsl
 import xyz.mcxross.ksui.core.ptb.ResolvedObject
 import xyz.mcxross.ksui.core.ptb.ResolvedObjectOwner
 import xyz.mcxross.ksui.generated.GetNormalizedMoveFunctionQuery
+import xyz.mcxross.ksui.generated.MultiGetObjectsQuery
 import xyz.mcxross.ksui.generated.fragment.RPC_MOVE_FUNCTION_FIELDS
 
 suspend fun ptb(client: Sui = SuiKit.client, block: PtbDsl.() -> Unit): ProgrammableTransaction {
   val builder = ProgrammableTransactionBuilder()
   val dsl = PtbDsl(builder)
   dsl.block()
-  return builder.build(GraphqlProgrammableTransactionResolver(client))
+  return builder.build(GraphqlProgrammableTransactionResolver(SuiResolutionDataSource(client)))
 }
 
-private class GraphqlProgrammableTransactionResolver(private val sui: Sui) :
+internal interface GraphqlResolutionDataSource {
+  suspend fun getNormalizedMoveFunction(
+    target: String
+  ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError>
+
+  suspend fun multiGetObjects(
+    objectIds: List<String>,
+    options: ObjectDataOptions,
+  ): Result<MultiGetObjectsQuery.Data?, SuiError>
+}
+
+private class SuiResolutionDataSource(private val sui: Sui) : GraphqlResolutionDataSource {
+  override suspend fun getNormalizedMoveFunction(
+    target: String
+  ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> = sui.getNormalizedMoveFunction(target)
+
+  override suspend fun multiGetObjects(
+    objectIds: List<String>,
+    options: ObjectDataOptions,
+  ): Result<MultiGetObjectsQuery.Data?, SuiError> = sui.multiGetObjects(objectIds, options = options)
+}
+
+internal class GraphqlProgrammableTransactionResolver(
+  private val dataSource: GraphqlResolutionDataSource
+) :
   ProgrammableTransactionResolver {
 
   override suspend fun mutableInputIndexes(commands: List<Command>): Set<Int> {
@@ -36,7 +62,7 @@ private class GraphqlProgrammableTransactionResolver(private val sui: Sui) :
       val target = "${callDetails.pakage.hash}::${callDetails.module}::${callDetails.function}"
       val signatureResponse =
         functionSignatureCache.getOrPut(target) {
-          when (val result = sui.getNormalizedMoveFunction(target)) {
+          when (val result = dataSource.getNormalizedMoveFunction(target)) {
             is Result.Ok -> result.value
             is Result.Err ->
               throw IllegalStateException("Failed to get function signature for $target")
@@ -63,7 +89,8 @@ private class GraphqlProgrammableTransactionResolver(private val sui: Sui) :
 
   override suspend fun resolveObjects(objectIds: List<String>): Map<String, ResolvedObject> {
     return when (
-      val result = sui.multiGetObjects(objectIds, options = ObjectDataOptions(showOwner = true))
+      val result =
+        dataSource.multiGetObjects(objectIds, options = ObjectDataOptions(showOwner = true))
     ) {
       is Result.Ok ->
         result.value?.multiGetObjects?.filterNotNull()?.associate { suiObject ->

@@ -45,4 +45,17 @@ class GrpcSuiConfigTest :
       endpoint.port shouldBe 80
       endpoint.usePlaintext shouldBe true
     }
+
+    "GrpcEndpoint parses grpc, scheme-relative, user-info, and IPv6 authorities" {
+      GrpcEndpoint.fromUrl("grpc://node.example/path") shouldBe
+        GrpcEndpoint("node.example", 80, usePlaintext = true)
+      GrpcEndpoint.fromUrl("//node.example:7443/query") shouldBe
+        GrpcEndpoint("node.example", 7443, usePlaintext = false)
+      GrpcEndpoint.fromUrl("https://user@node.example:9443") shouldBe
+        GrpcEndpoint("node.example", 9443, usePlaintext = false)
+      GrpcEndpoint.fromUrl("https://[::1]:8443") shouldBe
+        GrpcEndpoint("::1", 8443, usePlaintext = false)
+      GrpcEndpoint.fromUrl("https://[::1]") shouldBe
+        GrpcEndpoint("::1", 443, usePlaintext = false)
+    }
   })

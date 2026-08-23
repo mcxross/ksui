@@ -39,5 +39,16 @@ jobs:
         shell: bash
 
       - name: Build with Gradle
-        run: ./gradlew :ksui-core:jvmTest :ksui:jvmTest :ksui-grpc:jvmTest
+        run: ./gradlew jvmCoverageCheck --continue
         shell: bash
+
+      - name: Upload JVM coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jvm-coverage
+          path: |
+            build/reports/kover/**
+            **/build/reports/kover/**
+          if-no-files-found: warn
+          retention-days: 14

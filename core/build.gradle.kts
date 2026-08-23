@@ -1,5 +1,6 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
 import org.jetbrains.dokka.gradle.DokkaTask
@@ -13,6 +14,7 @@ plugins {
   alias(libs.plugins.maven.publish)
   alias(libs.plugins.ksp)
   alias(libs.plugins.kotest)
+  alias(libs.plugins.kover)
 }
 
 group = "xyz.mcxross.ksui"
@@ -111,6 +113,30 @@ tasks.withType<Test>().configureEach {
   testLogging {
     events = setOf(TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED)
     exceptionFormat = TestExceptionFormat.FULL
+  }
+}
+
+kover {
+  currentProject { createVariant("coverage") { add("jvm") } }
+  reports {
+    filters { excludes { classes("*\$\$serializer") } }
+    variant("coverage") {
+      html {
+        title = "Ksui core JVM coverage"
+        htmlDir = layout.buildDirectory.dir("reports/kover/html")
+      }
+      xml {
+        title = "Ksui core JVM coverage"
+        xmlFile = layout.buildDirectory.file("reports/kover/report.xml")
+      }
+      log { header = "Ksui core JVM coverage" }
+      verify {
+        rule("Core JVM coverage") {
+          minBound(65)
+          minBound(45, CoverageUnit.BRANCH)
+        }
+      }
+    }
   }
 }
 

@@ -22,7 +22,7 @@ import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import xyz.mcxross.bcs.Bcs
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.account.Account
 import xyz.mcxross.ksui.core.crypto.Hash
 import xyz.mcxross.ksui.core.crypto.SignatureScheme
@@ -61,11 +61,12 @@ internal suspend fun devInspectTransactionBlock(
   config: SuiConfig,
   txBytes: String,
   options: ExecuteTransactionBlockResponseOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<DevInspectTransactionBlockQuery.Data?, SuiError> {
   val transactionInput = mapOf("bcs" to mapOf("value" to txBytes))
 
   return handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           DevInspectTransactionBlockQuery(
             transactionInput,
@@ -83,19 +84,20 @@ internal suspend fun dryRunTransactionBlock(
   config: SuiConfig,
   txBytes: String,
   options: ExecuteTransactionBlockResponseOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<DryRunTransactionBlockQuery.Data?, SuiError> {
 
   val transactionInput = mapOf("bcs" to mapOf("value" to txBytes))
 
   return handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           DryRunTransactionBlockQuery(
             transaction = transactionInput,
-            showObjectChanges = Optional.presentIfNotNull(options.showBalanceChanges),
+            showObjectChanges = Optional.presentIfNotNull(options.showObjectChanges),
             showEffects = Optional.presentIfNotNull(options.showEffects),
             showEvents = Optional.presentIfNotNull(options.showEvents),
-            showBalanceChanges = Optional.presentIfNotNull(options.showObjectChanges),
+            showBalanceChanges = Optional.presentIfNotNull(options.showBalanceChanges),
           )
         )
     }
@@ -107,9 +109,10 @@ internal suspend fun executeTransactionBlock(
   txBytes: String,
   signatures: List<String>,
   options: ExecuteTransactionBlockResponseOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<ExecuteTransactionBlockMutation.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .mutation(
           ExecuteTransactionBlockMutation(
             txBytes,
@@ -128,9 +131,10 @@ internal suspend fun getTransactionBlock(
   config: SuiConfig,
   digest: String,
   options: TransactionBlockResponseOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetTransactionBlockQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetTransactionBlockQuery(
             digest,
@@ -147,17 +151,19 @@ internal suspend fun getTransactionBlock(
     .toResult()
 
 internal suspend fun getTotalTransactionBlocks(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetTotalTransactionBlocksQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetTotalTransactionBlocksQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetTotalTransactionBlocksQuery()) }.toResult()
 
 internal suspend fun queryTransactionBlocks(
   config: SuiConfig,
   filter: TransactionBlockFilter?,
   options: TransactionBlockResponseOptions?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<QueryTransactionBlocksQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           QueryTransactionBlocksQuery(
             first = Optional.presentIfNotNull(options?.first),
@@ -186,9 +192,10 @@ internal suspend fun paginateTransactionBlockLists(
   afterEvents: String?,
   afterBalanceChanges: String?,
   afterObjectChanges: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateTransactionBlockListsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           PaginateTransactionBlockListsQuery(
             digest,
@@ -214,16 +221,17 @@ internal suspend fun signAndSubmitTransaction(
   ptb: ProgrammableTransaction,
   gasBudget: ULong,
   options: ExecuteTransactionBlockResponseOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<ExecuteTransactionBlockMutation.Data?, SuiError> {
 
   val gasPrice =
-    when (val gp = getReferenceGasPrice(config)) {
+    when (val gp = getReferenceGasPrice(config, runtime)) {
       is Result.Ok -> gp.value
       is Result.Err -> throw SuiException("Failed to get gas price")
     }
 
   val paymentObject =
-    when (val po = getCoins(config, signer.address)) {
+    when (val po = getCoins(config, signer.address, runtime = runtime)) {
       is Result.Ok -> po.value
       is Result.Err -> throw SuiException("Failed to get payment object")
     }
@@ -271,7 +279,7 @@ internal suspend fun signAndSubmitTransaction(
   val content = tx.content()
 
   val response =
-    getGraphqlClient(config)
+    runtime.client(config)
       .mutation(
         ExecuteTransactionBlockMutation(
           transactionDataBcs = content.first,
@@ -328,19 +336,28 @@ internal suspend fun waitForTransaction(
   options: TransactionBlockResponseOptions,
   timeout: Long = 10000,
   pollInterval: Long = 2_000L,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
+  lookup: suspend (
+    SuiConfig,
+    String,
+    TransactionBlockResponseOptions,
+  ) -> Result<GetTransactionBlockQuery.Data?, SuiError> = { lookupConfig, lookupDigest, lookupOptions ->
+    getTransactionBlock(lookupConfig, lookupDigest, lookupOptions, runtime)
+  },
 ): Result<GetTransactionBlockQuery.Data?, SuiError> {
   return try {
-    withTimeout(timeout) {
-      while (true) {
-        when (val result = getTransactionBlock(config, digest, options)) {
-          is Result.Ok -> return@withTimeout result
+    withTimeout<Result<GetTransactionBlockQuery.Data?, SuiError>>(timeout) {
+      var completed: Result<GetTransactionBlockQuery.Data?, SuiError>? = null
+      while (completed == null) {
+        when (val result = lookup(config, digest, options)) {
+          is Result.Ok -> completed = result
           is Result.Err -> {
             delay(pollInterval)
           }
         }
       }
+      completed
     }
-    Result.Err(SuiError(errors = listOf(SdkErrorDetail(message = "Unexpected fallthrough"))))
   } catch (e: TimeoutCancellationException) {
     Result.Err(
       SuiError(

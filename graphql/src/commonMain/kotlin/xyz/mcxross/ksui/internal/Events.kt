@@ -17,7 +17,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.SuiConfig
@@ -31,9 +31,10 @@ internal suspend fun queryEvents(
   after: String?,
   first: Int?,
   last: Int?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<QueryEventsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           QueryEventsQuery(
             filter = filter.toGenerated(),

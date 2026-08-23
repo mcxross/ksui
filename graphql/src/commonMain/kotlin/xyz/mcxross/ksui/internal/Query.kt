@@ -36,6 +36,16 @@ internal suspend fun <D : Operation.Data> handleQuery(
       return Ok(response.data)
     }
 
+    response.exception?.let { exception ->
+      return Err(
+        SuiError(
+          listOf(
+            SdkErrorDetail(message = "GraphQL client request failed: ${exception.message}")
+          )
+        )
+      )
+    }
+
     val errors = response.errors
     if (!errors.isNullOrEmpty()) {
       return Err(

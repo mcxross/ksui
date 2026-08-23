@@ -39,3 +39,19 @@ fun getGraphqlClient(config: SuiConfig): ApolloClient {
   }
   return builder.build()
 }
+
+/** Supplies Apollo clients to internal GraphQL operations. */
+internal fun interface GraphqlClientProvider {
+  fun client(config: SuiConfig): ApolloClient
+}
+
+/** Runtime dependencies used by GraphQL operations. */
+internal class GraphqlRuntime(
+  private val clientProvider: GraphqlClientProvider = GraphqlClientProvider(::getGraphqlClient)
+) {
+  fun client(config: SuiConfig): ApolloClient = clientProvider.client(config)
+
+  companion object {
+    val Default = GraphqlRuntime()
+  }
+}

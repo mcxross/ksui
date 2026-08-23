@@ -1,5 +1,6 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import org.jetbrains.dokka.gradle.DokkaTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -12,6 +13,7 @@ plugins {
   alias(libs.plugins.maven.publish)
   alias(libs.plugins.ksp)
   alias(libs.plugins.kotest)
+  alias(libs.plugins.kover)
 }
 
 group = "xyz.mcxross.ksui"
@@ -88,8 +90,10 @@ kotlin {
       implementation(libs.kotlin.result)
     }
     commonTest.dependencies {
+      implementation(libs.apollo.testing.support)
       implementation(libs.ktor.client.mock)
       implementation(libs.kotlin.test)
+      implementation(libs.kotlinx.coroutines.test)
       implementation(libs.kotest.framework.engine)
       implementation(libs.kotest.assertions.core)
     }
@@ -117,7 +121,12 @@ kotlin {
 
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(17))
 
-apollo { service("service") { packageName.set("xyz.mcxross.ksui.generated") } }
+apollo {
+  service("service") {
+    packageName.set("xyz.mcxross.ksui.generated")
+    generateDataBuilders.set(true)
+  }
+}
 
 tasks.withType<DokkaTask>().configureEach {
   notCompatibleWithConfigurationCache("https://github.com/Kotlin/dokka/issues/2231")
@@ -128,6 +137,37 @@ tasks.withType<Test>().configureEach {
     providers.environmentVariable("KSUI_TEST_PRIVATE_KEY").map { it.isNotBlank() }.getOrElse(false)
   if (!hasTestKey) {
     exclude("**/e2e/**")
+  }
+}
+
+kover {
+  currentProject { createVariant("coverage") { add("jvm") } }
+  reports {
+    filters {
+      excludes {
+        classes(
+          "xyz.mcxross.ksui.generated.*",
+          "*\$\$serializer",
+        )
+      }
+    }
+    variant("coverage") {
+      html {
+        title = "Ksui GraphQL JVM coverage"
+        htmlDir = layout.buildDirectory.dir("reports/kover/html")
+      }
+      xml {
+        title = "Ksui GraphQL JVM coverage"
+        xmlFile = layout.buildDirectory.file("reports/kover/report.xml")
+      }
+      log { header = "Ksui GraphQL JVM coverage" }
+      verify {
+        rule("GraphQL JVM coverage") {
+          minBound(45)
+          minBound(30, CoverageUnit.BRANCH)
+        }
+      }
+    }
   }
 }
 

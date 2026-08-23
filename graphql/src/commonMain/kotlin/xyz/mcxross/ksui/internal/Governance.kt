@@ -16,7 +16,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.SuiConfig
@@ -27,9 +27,10 @@ internal suspend fun getCommitteeInfo(
   config: SuiConfig,
   epochId: Long?,
   after: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCommitteeInfoQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetCommitteeInfoQuery(
             Optional.presentIfNotNull(epochId),
@@ -40,6 +41,7 @@ internal suspend fun getCommitteeInfo(
     .toResult()
 
 internal suspend fun getValidatorsApy(
-  config: SuiConfig
+  config: SuiConfig,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetValidatorsApyQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetValidatorsApyQuery()) }.toResult()
+  handleQuery { runtime.client(config).query(GetValidatorsApyQuery()) }.toResult()

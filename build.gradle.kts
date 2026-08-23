@@ -1,10 +1,14 @@
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsEnvSpec
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootEnvSpec
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 
-group = "xyz.mcxross.ksui"
+// Keep the non-published aggregation project distinct from the published GraphQL module, which
+// shares the Gradle name "ksui". Otherwise Gradle's dependency graph can collapse their Kover
+// artifacts and omit GraphQL classes from the aggregate report.
+group = "xyz.mcxross.ksui.coverage"
 
 plugins {
   alias(libs.plugins.jvm) apply false
@@ -18,6 +22,71 @@ plugins {
   alias(libs.plugins.maven.publish) apply false
   alias(libs.plugins.compose.compiler) apply false
   alias(libs.plugins.kotest) apply false
+  alias(libs.plugins.kover)
+}
+
+dependencies {
+  kover(project(":ksui-core"))
+  kover(project(":ksui"))
+  kover(project(":ksui-grpc"))
+}
+
+kover {
+  currentProject { createVariant("coverage") {} }
+  reports {
+    filters {
+      excludes {
+        classes(
+          "xyz.mcxross.ksui.generated.*",
+          "sui.rpc.v2.*",
+          "com.google.*",
+          "google.*",
+          "*\$\$serializer",
+        )
+      }
+    }
+
+    variant("coverage") {
+      html {
+        title = "Ksui aggregate JVM coverage"
+        htmlDir = layout.buildDirectory.dir("reports/kover/html")
+      }
+      xml {
+        title = "Ksui aggregate JVM coverage"
+        xmlFile = layout.buildDirectory.file("reports/kover/report.xml")
+      }
+      log { header = "Ksui aggregate JVM coverage" }
+      verify {
+        rule("Aggregate JVM coverage") {
+          minBound(55)
+          minBound(40, CoverageUnit.BRANCH)
+        }
+      }
+    }
+  }
+}
+
+tasks.register("jvmCoverageCheck") {
+  group = "verification"
+  description = "Runs JVM tests and generates/verifies aggregate and per-module Kover reports."
+  dependsOn(
+    tasks.named("koverHtmlReportCoverage"),
+    tasks.named("koverXmlReportCoverage"),
+    tasks.named("koverLogCoverage"),
+    tasks.named("koverVerifyCoverage"),
+    ":ksui-core:koverHtmlReportCoverage",
+    ":ksui-core:koverXmlReportCoverage",
+    ":ksui-core:koverLogCoverage",
+    ":ksui-core:koverVerifyCoverage",
+    ":ksui:koverHtmlReportCoverage",
+    ":ksui:koverXmlReportCoverage",
+    ":ksui:koverLogCoverage",
+    ":ksui:koverVerifyCoverage",
+    ":ksui-grpc:koverHtmlReportCoverage",
+    ":ksui-grpc:koverXmlReportCoverage",
+    ":ksui-grpc:koverLogCoverage",
+    ":ksui-grpc:koverVerifyCoverage",
+  )
 }
 
 allprojects {

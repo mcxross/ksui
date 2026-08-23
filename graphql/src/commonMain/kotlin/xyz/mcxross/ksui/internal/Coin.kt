@@ -17,7 +17,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.Result
@@ -33,9 +33,10 @@ internal suspend fun getAllBalances(
   address: AccountAddress,
   limit: Int?,
   cursor: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetAllBalancesQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetAllBalancesQuery(
             address.toString(),
@@ -52,9 +53,10 @@ internal suspend fun getCoins(
   first: Int? = null,
   cursor: String? = null,
   type: String? = null,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCoinsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetCoinsQuery(
             address.toString(),
@@ -69,16 +71,18 @@ internal suspend fun getCoins(
 internal suspend fun getTotalSupply(
   config: SuiConfig,
   type: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetTotalSupplyQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetTotalSupplyQuery(type)) }.toResult()
+  handleQuery { runtime.client(config).query(GetTotalSupplyQuery(type)) }.toResult()
 
 internal suspend fun getBalance(
   config: SuiConfig,
   address: AccountAddress,
   coinType: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetBalanceQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(GetBalanceQuery(address.toString(), type = Optional.presentIfNotNull(coinType)))
     }
     .toResult()
@@ -86,5 +90,6 @@ internal suspend fun getBalance(
 internal suspend fun getCoinMetadata(
   config: SuiConfig,
   coinType: String,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCoinMetadataQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetCoinMetadataQuery(coinType)) }.toResult()
+  handleQuery { runtime.client(config).query(GetCoinMetadataQuery(coinType)) }.toResult()

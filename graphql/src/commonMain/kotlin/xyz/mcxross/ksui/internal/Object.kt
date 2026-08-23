@@ -16,7 +16,7 @@
 package xyz.mcxross.ksui.internal
 
 import com.apollographql.apollo.api.Optional
-import xyz.mcxross.ksui.client.getGraphqlClient
+import xyz.mcxross.ksui.client.GraphqlRuntime
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.ObjectDataOptions
@@ -35,15 +35,16 @@ internal suspend fun getObject(
   config: SuiConfig,
   id: String,
   option: ObjectDataOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetObjectQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetObjectQuery(
             id,
             showBcs = Optional.presentIfNotNull(option.showBcs),
             showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showOwner),
+            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
             showContent = Optional.presentIfNotNull(option.showContent),
             showDisplay = Optional.presentIfNotNull(option.showDisplay),
             showType = Optional.presentIfNotNull(option.showType),
@@ -59,9 +60,10 @@ internal suspend fun getOwnedObjects(
   limit: Int?,
   cursor: String?,
   option: ObjectDataOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetOwnedObjectsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetOwnedObjectsQuery(
             owner.toString(),
@@ -69,7 +71,7 @@ internal suspend fun getOwnedObjects(
             cursor = Optional.presentIfNotNull(cursor),
             showBcs = Optional.presentIfNotNull(option.showBcs),
             showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showOwner),
+            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
             showContent = Optional.presentIfNotNull(option.showContent),
             showDisplay = Optional.presentIfNotNull(option.showDisplay),
             showType = Optional.presentIfNotNull(option.showType),
@@ -85,15 +87,16 @@ internal suspend fun multiGetObjects(
   limit: Int?,
   cursor: String?,
   options: ObjectDataOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<MultiGetObjectsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           MultiGetObjectsQuery(
             ids.map { ObjectKey(it) },
             showBcs = Optional.presentIfNotNull(options.showBcs),
             showOwner = Optional.presentIfNotNull(options.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(options.showOwner),
+            showPreviousTransaction = Optional.presentIfNotNull(options.showPreviousTransaction),
             showContent = Optional.presentIfNotNull(options.showContent),
             showDisplay = Optional.presentIfNotNull(options.showDisplay),
             showType = Optional.presentIfNotNull(options.showType),
@@ -108,16 +111,17 @@ internal suspend fun tryGetPastObject(
   id: String,
   version: Int?,
   option: ObjectDataOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<TryGetPastObjectQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           TryGetPastObjectQuery(
             id,
             version = Optional.presentIfNotNull(version),
             showBcs = Optional.presentIfNotNull(option.showBcs),
             showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showOwner),
+            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
             showContent = Optional.presentIfNotNull(option.showContent),
             showDisplay = Optional.presentIfNotNull(option.showDisplay),
             showType = Optional.presentIfNotNull(option.showType),
@@ -131,8 +135,9 @@ internal suspend fun getDynamicFieldObject(
   config: SuiConfig,
   parentId: String,
   name: DynamicFieldName,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetDynamicFieldObjectQuery.Data?, SuiError> =
-  handleQuery { getGraphqlClient(config).query(GetDynamicFieldObjectQuery(parentId, name)) }
+  handleQuery { runtime.client(config).query(GetDynamicFieldObjectQuery(parentId, name)) }
     .toResult()
 
 internal suspend fun getDynamicFields(
@@ -140,9 +145,10 @@ internal suspend fun getDynamicFields(
   parentId: String,
   first: Int?,
   cursor: String?,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetDynamicFieldsQuery.Data?, SuiError> =
   handleQuery {
-      getGraphqlClient(config)
+      runtime.client(config)
         .query(
           GetDynamicFieldsQuery(
             parentId,

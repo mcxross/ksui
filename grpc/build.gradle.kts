@@ -1,6 +1,7 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
 import kotlinx.rpc.protoc.proto
+import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import org.jetbrains.dokka.gradle.DokkaTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -13,6 +14,7 @@ plugins {
   alias(libs.plugins.maven.publish)
   alias(libs.plugins.ksp)
   alias(libs.plugins.kotest)
+  alias(libs.plugins.kover)
 }
 
 group = "xyz.mcxross.ksui"
@@ -150,6 +152,39 @@ tasks.withType<Test>().configureEach {
     providers.environmentVariable("KSUI_TEST_PRIVATE_KEY").map { it.isNotBlank() }.getOrElse(false)
   if (!hasTestKey) {
     exclude("**/e2e/**")
+  }
+}
+
+kover {
+  currentProject { createVariant("coverage") { add("jvm") } }
+  reports {
+    filters {
+      excludes {
+        classes(
+          "sui.rpc.v2.*",
+          "com.google.*",
+          "google.*",
+          "*\$\$serializer",
+        )
+      }
+    }
+    variant("coverage") {
+      html {
+        title = "Ksui gRPC JVM coverage"
+        htmlDir = layout.buildDirectory.dir("reports/kover/html")
+      }
+      xml {
+        title = "Ksui gRPC JVM coverage"
+        xmlFile = layout.buildDirectory.file("reports/kover/report.xml")
+      }
+      log { header = "Ksui gRPC JVM coverage" }
+      verify {
+        rule("gRPC JVM coverage") {
+          minBound(45)
+          minBound(35, CoverageUnit.BRANCH)
+        }
+      }
+    }
   }
 }
 

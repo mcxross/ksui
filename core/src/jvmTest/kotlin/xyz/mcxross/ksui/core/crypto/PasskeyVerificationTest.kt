@@ -3,9 +3,74 @@ package xyz.mcxross.ksui.core.crypto
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import java.math.BigInteger
 import java.security.MessageDigest
 import java.util.Base64
+import org.bouncycastle.crypto.ec.CustomNamedCurves
+import org.bouncycastle.crypto.params.ECDomainParameters
+import org.bouncycastle.crypto.params.ECPrivateKeyParameters
+import org.bouncycastle.crypto.signers.ECDSASigner
+import xyz.mcxross.bcs.Bcs
+import xyz.mcxross.ksui.core.model.PasskeyAuthenticator
 import xyz.mcxross.ksui.core.model.Result
+
+private data class PasskeyFixture(
+  val publicKey: PasskeyPublicKey,
+  val message: ByteArray,
+  val authenticatorData: ByteArray,
+  val clientDataJson: String,
+  val userSignature: ByteArray,
+  val signature: ByteArray,
+)
+
+private fun sha256ForTest(value: ByteArray): ByteArray =
+  MessageDigest.getInstance("SHA-256").digest(value)
+
+private fun BigInteger.toFixed32(): ByteArray {
+  val unsigned = toByteArray().dropWhile { it == 0.toByte() }.toByteArray()
+  return ByteArray(32 - unsigned.size) + unsigned
+}
+
+private fun serializedPasskey(
+  authenticatorData: ByteArray,
+  clientDataJson: String,
+  userSignature: ByteArray,
+): ByteArray =
+  byteArrayOf(SignatureScheme.PASSKEY.scheme) +
+    Bcs.encodeToByteArray(
+      PasskeyAuthenticator(authenticatorData, clientDataJson, userSignature)
+    )
+
+private fun validPasskeyFixture(rpId: String, origin: String): PasskeyFixture {
+  val message = ByteArray(32) { it.toByte() }
+  val challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(message)
+  val clientDataJson =
+    """{"type":"webauthn.get","challenge":"$challenge","origin":"$origin"}"""
+  val authenticatorData =
+    sha256ForTest(rpId.toByteArray()) + byteArrayOf(0x05) + ByteArray(4)
+
+  val curve = CustomNamedCurves.getByName("secp256r1")
+  val domain = ECDomainParameters(curve.curve, curve.g, curve.n, curve.h)
+  val privateKey = BigInteger("7")
+  val publicKeyBytes = curve.g.multiply(privateKey).normalize().getEncoded(true)
+  val signedBytes = authenticatorData + sha256ForTest(clientDataJson.toByteArray())
+  val signer = ECDSASigner().apply { init(true, ECPrivateKeyParameters(privateKey, domain)) }
+  val (r, s) = signer.generateSignature(sha256ForTest(signedBytes))
+  val userSignature =
+    byteArrayOf(SignatureScheme.Secp256r1.scheme) +
+      r.toFixed32() +
+      s.toFixed32() +
+      publicKeyBytes
+
+  return PasskeyFixture(
+    publicKey = PasskeyPublicKey(publicKeyBytes),
+    message = message,
+    authenticatorData = authenticatorData,
+    clientDataJson = clientDataJson,
+    userSignature = userSignature,
+    signature = serializedPasskey(authenticatorData, clientDataJson, userSignature),
+  )
+}
 
 class PasskeyVerificationTest :
   StringSpec({
@@ -76,5 +141,83 @@ class PasskeyVerificationTest :
       PasskeyPublicKey(ByteArray(33))
         .verify(challenge, byteArrayOf())
         .shouldBeInstanceOf<Result.Err<Exception>>()
+    }
+
+    "valid Passkey fixtures verify and malformed components fail closed" {
+      val fixture = validPasskeyFixture(rpId, origin)
+
+      fun verify(
+        publicKey: PasskeyPublicKey = fixture.publicKey,
+        message: ByteArray = fixture.message,
+        signature: ByteArray = fixture.signature,
+        expectedRpId: String = rpId,
+        expectedOrigin: String = origin,
+      ): Boolean =
+        verifyPasskeyAssertion(
+          publicKey,
+          message,
+          signature,
+          expectedRpId,
+          expectedOrigin,
+        )
+
+      verify() shouldBe true
+      verify(signature = fixture.signature.copyOf().apply { this[0] = 0x00 }) shouldBe false
+      verify(signature = byteArrayOf(SignatureScheme.PASSKEY.scheme, 0x7f)) shouldBe false
+      verify(
+        signature = serializedPasskey(fixture.authenticatorData, "not-json", fixture.userSignature)
+      ) shouldBe false
+      verify(message = fixture.message.copyOf().apply { this[0] = 99 }) shouldBe false
+      verify(expectedRpId = "attacker.example") shouldBe false
+      verify(expectedOrigin = "https://attacker.example") shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData.copyOf().apply { this[32] = 0x00 },
+            fixture.clientDataJson,
+            fixture.userSignature,
+          )
+      ) shouldBe false
+      verify(publicKey = PasskeyPublicKey(ByteArray(32))) shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData,
+            fixture.clientDataJson,
+            fixture.userSignature.copyOf(fixture.userSignature.size - 1),
+          )
+      ) shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData,
+            fixture.clientDataJson,
+            fixture.userSignature.copyOf().apply { this[0] = SignatureScheme.ED25519.scheme },
+          )
+      ) shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData,
+            fixture.clientDataJson,
+            fixture.userSignature.copyOf().apply { this[lastIndex] = (this[lastIndex] + 1).toByte() },
+          )
+      ) shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData,
+            fixture.clientDataJson,
+            fixture.userSignature.copyOf().apply { this[1] = (this[1] + 1).toByte() },
+          )
+      ) shouldBe false
+      verify(
+        signature =
+          serializedPasskey(
+            fixture.authenticatorData,
+            fixture.clientDataJson,
+            fixture.userSignature.copyOf().apply { this[33] = (this[33] + 1).toByte() },
+          )
+      ) shouldBe false
     }
   })
