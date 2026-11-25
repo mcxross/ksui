@@ -15,6 +15,7 @@
  */
 package xyz.mcxross.ksui
 
+import xyz.mcxross.ksui.client.withClientInitLock
 import xyz.mcxross.ksui.core.model.SuiConfig
 import xyz.mcxross.ksui.protocol.Coin
 import xyz.mcxross.ksui.protocol.Events
@@ -43,31 +44,12 @@ object SuiKit {
     private set
 
   internal fun setDefault(client: Sui) {
-    if (!::client.isInitialized) {
-      this.client = client
-    }
+    withClientInitLock { this.client = client }
   }
 }
 
-/**
- * The primary entry point for interacting with the Sui network.
- *
- * This class provides a unified API surface by delegating to various specialized API clients (e.g.,
- * `Coin`, `Events`, `Transaction`). This composition pattern allows for clean separation of
- * concerns while offering a simple, cohesive interface.
- *
- * Upon instantiation, this class can automatically configure a default, globally-accessible client
- * instance via the [SuiKit] object. This enables the use of convenient top-level functions like
- * `ptb { ... }` without needing to pass the client instance explicitly.
- *
- * @param config The [SuiConfig] used to configure the connection and behavior of all underlying API
- *   clients.
- * @param makeDefault If `true`, this instance will be set as the default client in [SuiKit], making
- *   it available for global functions. This is useful for setting up a primary client at
- *   application startup. Set to `false` to create a temporary or secondary client without
- *   overwriting the default.
- */
 class Sui(config: SuiConfig = SuiConfig(), makeDefault: Boolean = true) :
+  AutoCloseable,
   Coin by xyz.mcxross.ksui.api.Coin(config),
   Events by xyz.mcxross.ksui.api.Events(config),
   Governance by xyz.mcxross.ksui.api.Governance(config),
@@ -81,5 +63,9 @@ class Sui(config: SuiConfig = SuiConfig(), makeDefault: Boolean = true) :
     if (makeDefault) {
       SuiKit.setDefault(this)
     }
+  }
+
+  override fun close() {
+    config.close()
   }
 }
