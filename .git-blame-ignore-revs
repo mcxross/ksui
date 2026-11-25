@@ -1,0 +1,5 @@
+# Formatting-only commits, skipped by git blame (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+# and by GitHub blame.
+
+# style: format Kotlin sources with ktfmt --google-style
+8a8ce272cec009025bfc64ac00196bd162b6a6b3
