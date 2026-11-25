@@ -44,7 +44,7 @@ interface Move {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun getMoveFunctionArgTypes(
-    id: String
+    id: String,
   ): Result<GetMoveFunctionArgTypesQuery.Data?, SuiError>
 
   /**
@@ -57,7 +57,7 @@ interface Move {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun getNormalizedMoveFunction(
-    id: String
+    id: String,
   ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError>
 
   /**
@@ -100,7 +100,7 @@ interface Move {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun getNormalizedMoveStruct(
-    id: String
+    id: String,
   ): Result<GetNormalizedMoveStructQuery.Data?, SuiError>
 
   /**

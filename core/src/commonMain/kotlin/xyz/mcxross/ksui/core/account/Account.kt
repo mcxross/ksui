@@ -77,7 +77,7 @@ abstract class Account : AutoCloseable {
       if (key.publicKey.scheme() != scheme) {
         key.close()
         throw IllegalArgumentException(
-          "Encoded private key scheme ${key.publicKey.scheme()} does not match requested $scheme"
+          "Encoded private key scheme ${key.publicKey.scheme()} does not match requested $scheme",
         )
       }
       return import(key)

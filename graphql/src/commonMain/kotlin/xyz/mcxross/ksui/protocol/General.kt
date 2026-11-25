@@ -100,7 +100,7 @@ interface General {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun getCheckpoint(
-    checkpointId: CheckpointId? = CheckpointId()
+    checkpointId: CheckpointId? = CheckpointId(),
   ): Result<GetCheckpointQuery.Data?, SuiError>
 
   /**
@@ -151,7 +151,7 @@ interface General {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun getProtocolConfig(
-    protocolVersion: Int? = null
+    protocolVersion: Int? = null,
   ): Result<GetProtocolConfigQuery.Data?, SuiError>
 
   /**

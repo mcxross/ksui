@@ -34,7 +34,7 @@ interface Move {
   ): Result<GetFunctionResponse, SuiError>
 
   suspend fun listPackageVersions(
-    request: ListPackageVersionsRequest
+    request: ListPackageVersionsRequest,
   ): Result<ListPackageVersionsResponse, SuiError>
 
   suspend fun listPackageVersions(

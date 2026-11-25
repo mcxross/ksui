@@ -14,12 +14,12 @@ interface Sns {
   suspend fun lookupName(name: String): Result<LookupNameResponse, SuiError>
 
   suspend fun reverseLookupName(
-    request: ReverseLookupNameRequest
+    request: ReverseLookupNameRequest,
   ): Result<ReverseLookupNameResponse, SuiError>
 
   suspend fun reverseLookupName(address: String): Result<ReverseLookupNameResponse, SuiError>
 
   suspend fun reverseLookupName(
-    address: AccountAddress
+    address: AccountAddress,
   ): Result<ReverseLookupNameResponse, SuiError>
 }

@@ -19,7 +19,7 @@ import xyz.mcxross.ksui.core.ptb.ProgrammableTransaction
 
 interface Transaction {
   suspend fun getTransaction(
-    request: GetTransactionRequest
+    request: GetTransactionRequest,
   ): Result<GetTransactionResponse, SuiError>
 
   suspend fun getTransaction(
@@ -33,7 +33,7 @@ interface Transaction {
   ): Result<BatchGetTransactionsResponse, SuiError>
 
   suspend fun executeTransaction(
-    request: ExecuteTransactionRequest
+    request: ExecuteTransactionRequest,
   ): Result<ExecuteTransactionResponse, SuiError>
 
   suspend fun executeTransaction(
@@ -49,7 +49,7 @@ interface Transaction {
   ): Result<ExecuteTransactionResponse, SuiError>
 
   suspend fun simulateTransaction(
-    request: SimulateTransactionRequest
+    request: SimulateTransactionRequest,
   ): Result<SimulateTransactionResponse, SuiError>
 
   suspend fun simulateTransaction(

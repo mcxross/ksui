@@ -40,7 +40,7 @@ interface Sns {
    * - `Err`: Containing a [SuiError] object with a list of [SdkErrorDetail]s.
    */
   suspend fun resolveNameServiceAddress(
-    domain: String
+    domain: String,
   ): Result<ResolveNameServiceAddressQuery.Data?, SuiError>
 
   /**
