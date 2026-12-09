@@ -37,7 +37,8 @@ internal suspend fun getObject(
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetObjectQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetObjectQuery(
         id,
@@ -61,7 +62,8 @@ internal suspend fun getOwnedObjects(
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetOwnedObjectsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetOwnedObjectsQuery(
         owner.toString(),
@@ -115,7 +117,8 @@ private suspend fun multiGetObjectsBatch(
   options: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<MultiGetObjectsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       MultiGetObjectsQuery(
         ids.map { ObjectKey(it) },
@@ -138,7 +141,8 @@ internal suspend fun tryGetPastObject(
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<TryGetPastObjectQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       TryGetPastObjectQuery(
         id,
@@ -172,7 +176,8 @@ internal suspend fun getDynamicFields(
   cursor: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetDynamicFieldsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetDynamicFieldsQuery(
         parentId,

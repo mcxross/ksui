@@ -87,7 +87,8 @@ internal suspend fun getCheckpoints(
   after: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCheckpointsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetCheckpointsQuery(
         first = Optional.presentIfNotNull(first),
@@ -112,7 +113,8 @@ internal suspend fun getProtocolConfig(
   protocolVersion: Int?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetProtocolConfigQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(GetProtocolConfigQuery(protocolVersion = Optional.presentIfNotNull(protocolVersion)))
 }
   .toResult()
@@ -123,7 +125,8 @@ internal suspend fun paginateCheckpointTransactionBlocks(
   after: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateCheckpointTransactionBlocksQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       PaginateCheckpointTransactionBlocksQuery(
         sequenceNumber = Optional.presentIfNotNull(id?.toGenerated()),
@@ -139,7 +142,8 @@ internal suspend fun paginateEpochValidators(
   after: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateEpochValidatorsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(PaginateEpochValidatorsQuery(id, after = Optional.presentIfNotNull(after)))
 }
   .toResult()

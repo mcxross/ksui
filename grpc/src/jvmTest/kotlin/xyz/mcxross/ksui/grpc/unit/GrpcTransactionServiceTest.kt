@@ -26,13 +26,13 @@ import sui.rpc.v2.GetCheckpointResponseInternal
 import sui.rpc.v2.GetEpochRequest
 import sui.rpc.v2.GetEpochResponse
 import sui.rpc.v2.GetEpochResponseInternal
-import sui.rpc.v2.GetProtocolConfigRequest
-import sui.rpc.v2.GetProtocolConfigResponse
-import sui.rpc.v2.GetProtocolConfigResponseInternal
 import sui.rpc.v2.GetObjectRequest
 import sui.rpc.v2.GetObjectRequestInternal
 import sui.rpc.v2.GetObjectResponse
 import sui.rpc.v2.GetObjectResponseInternal
+import sui.rpc.v2.GetProtocolConfigRequest
+import sui.rpc.v2.GetProtocolConfigResponse
+import sui.rpc.v2.GetProtocolConfigResponseInternal
 import sui.rpc.v2.GetServiceInfoRequest
 import sui.rpc.v2.GetServiceInfoResponse
 import sui.rpc.v2.GetServiceInfoResponseInternal
@@ -77,7 +77,7 @@ private class RecordingLedgerService : LedgerService {
   }
 
   override suspend fun BatchGetTransactions(
-    message: BatchGetTransactionsRequest
+    message: BatchGetTransactionsRequest,
   ): BatchGetTransactionsResponse {
     batchRequest = message
     return BatchGetTransactionsResponseInternal()
@@ -109,11 +109,11 @@ private class RecordingLedgerService : LedgerService {
   }
 
   override fun ListObjectVersions(
-    message: ListObjectVersionsRequest
+    message: ListObjectVersionsRequest,
   ): Flow<ListObjectVersionsResponse> = emptyFlow()
 
   override suspend fun GetProtocolConfig(
-    message: GetProtocolConfigRequest
+    message: GetProtocolConfigRequest,
   ): GetProtocolConfigResponse = GetProtocolConfigResponseInternal()
 
   override fun ListCheckpoints(message: ListCheckpointsRequest): Flow<ListCheckpointsResponse> =
@@ -130,14 +130,14 @@ private class RecordingTransactionExecutionService : TransactionExecutionService
   lateinit var simulateRequest: SimulateTransactionRequest
 
   override suspend fun ExecuteTransaction(
-    message: ExecuteTransactionRequest
+    message: ExecuteTransactionRequest,
   ): ExecuteTransactionResponse {
     executeRequest = message
     return ExecuteTransactionResponseInternal()
   }
 
   override suspend fun SimulateTransaction(
-    message: SimulateTransactionRequest
+    message: SimulateTransactionRequest,
   ): SimulateTransactionResponse {
     simulateRequest = message
     return SimulateTransactionResponseInternal()
@@ -167,7 +167,9 @@ class GrpcTransactionServiceTest :
         ledger.transactionRequest.digest shouldBe "digest-1"
         ledger.transactionRequest.readMask.paths shouldBe listOf("digest", "effects.status")
 
-        client.getTransaction(GetTransactionRequestInternal().apply { digest = "digest-2" }).unwrap()
+        client
+          .getTransaction(GetTransactionRequestInternal().apply { digest = "digest-2" })
+          .unwrap()
         ledger.transactionRequest.digest shouldBe "digest-2"
         ledger.transactionRequest.readMask.paths shouldBe emptyList()
 
@@ -216,7 +218,7 @@ class GrpcTransactionServiceTest :
 
         client
           .executeTransaction(
-            ExecuteTransactionRequestInternal().apply { this.transaction = transaction }
+            ExecuteTransactionRequestInternal().apply { this.transaction = transaction },
           )
           .unwrap()
         execution.executeRequest.transaction shouldBe transaction
@@ -231,7 +233,8 @@ class GrpcTransactionServiceTest :
           .unwrap()
         execution.simulateRequest.transaction.bcs.value shouldBe ByteString(transactionBytes)
         execution.simulateRequest.readMask.paths shouldBe listOf("digest", "effects.status")
-        execution.simulateRequest.checks shouldBe SimulateTransactionRequest.TransactionChecks.DISABLED
+        execution.simulateRequest.checks shouldBe
+          SimulateTransactionRequest.TransactionChecks.DISABLED
         execution.simulateRequest.doGasSelection shouldBe true
 
         client.simulateTransaction(transaction).unwrap()
@@ -242,7 +245,7 @@ class GrpcTransactionServiceTest :
 
         client
           .simulateTransaction(
-            SimulateTransactionRequestInternal().apply { this.transaction = transaction }
+            SimulateTransactionRequestInternal().apply { this.transaction = transaction },
           )
           .unwrap()
         execution.simulateRequest.transaction shouldBe transaction

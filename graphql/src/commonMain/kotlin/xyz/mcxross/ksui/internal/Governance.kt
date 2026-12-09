@@ -29,7 +29,8 @@ internal suspend fun getCommitteeInfo(
   after: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCommitteeInfoQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetCommitteeInfoQuery(
         Optional.presentIfNotNull(epochId),

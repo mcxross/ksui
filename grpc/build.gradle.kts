@@ -1,7 +1,7 @@
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
-import kotlinx.rpc.protoc.proto
 import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
+import kotlinx.rpc.protoc.proto
 import org.jetbrains.dokka.gradle.DokkaTask
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 

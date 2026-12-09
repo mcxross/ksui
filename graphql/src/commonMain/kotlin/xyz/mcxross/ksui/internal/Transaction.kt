@@ -66,7 +66,8 @@ internal suspend fun devInspectTransactionBlock(
   val transactionInput = mapOf("bcs" to mapOf("value" to txBytes))
 
   return handleQuery {
-    runtime.client(config)
+    runtime
+      .client(config)
       .query(
         DevInspectTransactionBlockQuery(
           transactionInput,
@@ -90,7 +91,8 @@ internal suspend fun dryRunTransactionBlock(
   val transactionInput = mapOf("bcs" to mapOf("value" to txBytes))
 
   return handleQuery {
-    runtime.client(config)
+    runtime
+      .client(config)
       .query(
         DryRunTransactionBlockQuery(
           transaction = transactionInput,
@@ -112,7 +114,8 @@ internal suspend fun executeTransactionBlock(
   options: ExecuteTransactionBlockResponseOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<ExecuteTransactionBlockMutation.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .mutation(
       ExecuteTransactionBlockMutation(
         txBytes,
@@ -133,7 +136,8 @@ internal suspend fun getTransactionBlock(
   options: TransactionBlockResponseOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetTransactionBlockQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetTransactionBlockQuery(
         digest,
@@ -163,7 +167,8 @@ internal suspend fun queryTransactionBlocks(
   options: TransactionBlockResponseOptions?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<QueryTransactionBlocksQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       QueryTransactionBlocksQuery(
         first = Optional.presentIfNotNull(options?.first),
@@ -194,7 +199,8 @@ internal suspend fun paginateTransactionBlockLists(
   afterObjectChanges: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateTransactionBlockListsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       PaginateTransactionBlockListsQuery(
         digest,
@@ -266,13 +272,15 @@ internal suspend fun waitForTransaction(
   timeout: Long = 10000,
   pollInterval: Long = 2_000L,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-  lookup: suspend (
-    SuiConfig,
-    String,
-    TransactionBlockResponseOptions,
-  ) -> Result<GetTransactionBlockQuery.Data?, SuiError> = { lookupConfig, lookupDigest, lookupOptions ->
-    getTransactionBlock(lookupConfig, lookupDigest, lookupOptions, runtime)
-  },
+  lookup:
+    suspend (
+      SuiConfig,
+      String,
+      TransactionBlockResponseOptions,
+    ) -> Result<GetTransactionBlockQuery.Data?, SuiError> =
+    { lookupConfig, lookupDigest, lookupOptions ->
+      getTransactionBlock(lookupConfig, lookupDigest, lookupOptions, runtime)
+    },
 ): Result<GetTransactionBlockQuery.Data?, SuiError> {
   return try {
     withTimeout<Result<GetTransactionBlockQuery.Data?, SuiError>>(timeout) {

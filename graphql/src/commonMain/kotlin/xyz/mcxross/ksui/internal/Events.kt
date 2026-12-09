@@ -35,7 +35,8 @@ internal suspend fun queryEvents(
   last: Int?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<QueryEventsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       QueryEventsQuery(
         filter = filter.toGenerated(),

@@ -60,15 +60,17 @@ class GraphqlOperationTest :
       (empty as Result.Err).error.errors!!.single().message shouldBe
         "Unknown error: no data and no errors returned from GraphQL server"
 
-      val failedClient = ApolloClient.Builder().networkTransport(QueueTestNetworkTransport()).build()
+      val failedClient =
+        ApolloClient.Builder().networkTransport(QueueTestNetworkTransport()).build()
       failedClient.enqueueTestNetworkError()
       val failed = getChainIdentifier(SuiConfig(), runtime(failedClient))
       failed.shouldBeInstanceOf<Result.Err<*>>()
-      (failed as Result.Err).error.errors!!
+      (failed as Result.Err)
+        .error
+        .errors!!
         .single()
         .message
-        .startsWith("GraphQL client request failed:") shouldBe
-        true
+        .startsWith("GraphQL client request failed:") shouldBe true
     }
 
     "dry run keeps balance and object change variables aligned" {

@@ -22,11 +22,11 @@ import xyz.mcxross.ksui.generated.GetCurrentEpochQuery
 import xyz.mcxross.ksui.generated.GetLatestCheckpointSequenceNumberQuery
 import xyz.mcxross.ksui.generated.GetLatestSuiSystemStateQuery
 import xyz.mcxross.ksui.generated.GetMoveFunctionArgTypesQuery
-import xyz.mcxross.ksui.generated.GetOwnedObjectsQuery
 import xyz.mcxross.ksui.generated.GetNormalizedMoveFunctionQuery
 import xyz.mcxross.ksui.generated.GetNormalizedMoveModuleQuery
 import xyz.mcxross.ksui.generated.GetNormalizedMoveModulesByPackageQuery
 import xyz.mcxross.ksui.generated.GetNormalizedMoveStructQuery
+import xyz.mcxross.ksui.generated.GetOwnedObjectsQuery
 import xyz.mcxross.ksui.generated.GetProtocolConfigQuery
 import xyz.mcxross.ksui.generated.GetReferenceGasPriceQuery
 import xyz.mcxross.ksui.generated.GetTotalSupplyQuery
@@ -70,8 +70,7 @@ class GraphqlQueryCoverageTest :
         ),
         coins,
       )
-      getCoins(config, owner, 5, "coin", "0x2::sui::SUI", queued.runtime) shouldBe
-        Result.Ok(coins)
+      getCoins(config, owner, 5, "coin", "0x2::sui::SUI", queued.runtime) shouldBe Result.Ok(coins)
 
       val supply = GetTotalSupplyQuery.Data(null)
       queued.enqueue(GetTotalSupplyQuery("0x2::sui::SUI"), supply)

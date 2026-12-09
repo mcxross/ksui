@@ -37,7 +37,7 @@ suspend fun ptb(
 
 internal interface GraphqlResolutionDataSource {
   suspend fun getNormalizedMoveFunction(
-    target: String
+    target: String,
   ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError>
 
   suspend fun multiGetObjects(
@@ -48,19 +48,19 @@ internal interface GraphqlResolutionDataSource {
 
 private class SuiResolutionDataSource(private val sui: Sui) : GraphqlResolutionDataSource {
   override suspend fun getNormalizedMoveFunction(
-    target: String
+    target: String,
   ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> = sui.getNormalizedMoveFunction(target)
 
   override suspend fun multiGetObjects(
     objectIds: List<String>,
     options: ObjectDataOptions,
-  ): Result<MultiGetObjectsQuery.Data?, SuiError> = sui.multiGetObjects(objectIds, options = options)
+  ): Result<MultiGetObjectsQuery.Data?, SuiError> =
+    sui.multiGetObjects(objectIds, options = options)
 }
 
 internal class GraphqlProgrammableTransactionResolver(
-  private val dataSource: GraphqlResolutionDataSource
-) :
-  ProgrammableTransactionResolver {
+  private val dataSource: GraphqlResolutionDataSource,
+) : ProgrammableTransactionResolver {
 
   override suspend fun mutableInputIndexes(commands: List<Command>): Set<Int> {
     val moveCalls = commands.filterIsInstance<Command.MoveCall>()

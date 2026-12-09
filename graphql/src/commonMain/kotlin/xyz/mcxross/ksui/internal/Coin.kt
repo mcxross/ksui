@@ -60,7 +60,8 @@ internal suspend fun getAllBalances(
   cursor: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetAllBalancesQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetAllBalancesQuery(
         address.toString(),
@@ -79,7 +80,8 @@ internal suspend fun getCoins(
   type: String? = null,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetCoinsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       GetCoinsQuery(
         address.toString(),
@@ -106,7 +108,8 @@ internal suspend fun getBalance(
   coinType: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetBalanceQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(GetBalanceQuery(address.toString(), type = Optional.presentIfNotNull(coinType)))
 }
   .toResult()

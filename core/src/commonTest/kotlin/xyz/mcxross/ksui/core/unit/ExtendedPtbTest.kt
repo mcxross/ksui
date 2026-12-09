@@ -16,7 +16,9 @@ import xyz.mcxross.ksui.core.ptb.generic
 import xyz.mcxross.ksui.core.ptb.isPure
 
 private fun struct(module: String, name: String): TypeTag.Struct =
-  TypeTag.Struct(StructTag(AccountAddress.fromString(if (module == "object") "0x2" else "0x1"), module, name))
+  TypeTag.Struct(
+    StructTag(AccountAddress.fromString(if (module == "object") "0x2" else "0x1"), module, name),
+  )
 
 @OptIn(ExperimentalUnsignedTypes::class)
 class ExtendedPtbTest :
@@ -53,7 +55,10 @@ class ExtendedPtbTest :
       builder.arg(9_000_000_000uL)
       builder.arg("hello")
       builder.arg(AccountAddress.fromString("0x123"))
-      builder.arg(listOf(listOf(1.toUByte(), 2.toUByte()), listOf(3.toUByte())), TypeTag.Vector(TypeTag.U8))
+      builder.arg(
+        listOf(listOf(1.toUByte(), 2.toUByte()), listOf(3.toUByte())),
+        TypeTag.Vector(TypeTag.U8),
+      )
       builder.generic(TypeTag.U128, UByteArray(16) { it.toUByte() })
       builder.generic(TypeTag.U256, UByteArray(32) { (it + 1).toUByte() })
 

@@ -42,16 +42,14 @@ private fun serializedPasskey(
 ): ByteArray =
   byteArrayOf(SignatureScheme.PASSKEY.scheme) +
     Bcs.encodeToByteArray(
-      PasskeyAuthenticator(authenticatorData, clientDataJson, userSignature)
+      PasskeyAuthenticator(authenticatorData, clientDataJson, userSignature),
     )
 
 private fun validPasskeyFixture(rpId: String, origin: String): PasskeyFixture {
   val message = ByteArray(32) { it.toByte() }
   val challenge = Base64.getUrlEncoder().withoutPadding().encodeToString(message)
-  val clientDataJson =
-    """{"type":"webauthn.get","challenge":"$challenge","origin":"$origin"}"""
-  val authenticatorData =
-    sha256ForTest(rpId.toByteArray()) + byteArrayOf(0x05) + ByteArray(4)
+  val clientDataJson = """{"type":"webauthn.get","challenge":"$challenge","origin":"$origin"}"""
+  val authenticatorData = sha256ForTest(rpId.toByteArray()) + byteArrayOf(0x05) + ByteArray(4)
 
   val curve = CustomNamedCurves.getByName("secp256r1")
   val domain = ECDomainParameters(curve.curve, curve.g, curve.n, curve.h)
@@ -62,10 +60,7 @@ private fun validPasskeyFixture(rpId: String, origin: String): PasskeyFixture {
   val (r, rawS) = signer.generateSignature(sha256ForTest(signedBytes))
   val s = if (rawS > curve.n.shiftRight(1)) curve.n.subtract(rawS) else rawS
   val userSignature =
-    byteArrayOf(SignatureScheme.Secp256r1.scheme) +
-      r.toFixed32() +
-      s.toFixed32() +
-      publicKeyBytes
+    byteArrayOf(SignatureScheme.Secp256r1.scheme) + r.toFixed32() + s.toFixed32() + publicKeyBytes
 
   return PasskeyFixture(
     publicKey = PasskeyPublicKey(publicKeyBytes),
@@ -175,7 +170,7 @@ class PasskeyVerificationTest :
       verify(signature = fixture.signature.copyOf().apply { this[0] = 0x00 }) shouldBe false
       verify(signature = byteArrayOf(SignatureScheme.PASSKEY.scheme, 0x7f)) shouldBe false
       verify(
-        signature = serializedPasskey(fixture.authenticatorData, "not-json", fixture.userSignature)
+        signature = serializedPasskey(fixture.authenticatorData, "not-json", fixture.userSignature),
       ) shouldBe false
       verify(message = fixture.message.copyOf().apply { this[0] = 99 }) shouldBe false
       verify(expectedRpId = "attacker.example") shouldBe false
@@ -186,7 +181,7 @@ class PasskeyVerificationTest :
             fixture.authenticatorData.copyOf().apply { this[32] = 0x00 },
             fixture.clientDataJson,
             fixture.userSignature,
-          )
+          ),
       ) shouldBe false
       verify(publicKey = PasskeyPublicKey(ByteArray(32))) shouldBe false
       verify(
@@ -195,7 +190,7 @@ class PasskeyVerificationTest :
             fixture.authenticatorData,
             fixture.clientDataJson,
             fixture.userSignature.copyOf(fixture.userSignature.size - 1),
-          )
+          ),
       ) shouldBe false
       verify(
         signature =
@@ -203,15 +198,17 @@ class PasskeyVerificationTest :
             fixture.authenticatorData,
             fixture.clientDataJson,
             fixture.userSignature.copyOf().apply { this[0] = SignatureScheme.ED25519.scheme },
-          )
+          ),
       ) shouldBe false
       verify(
         signature =
           serializedPasskey(
             fixture.authenticatorData,
             fixture.clientDataJson,
-            fixture.userSignature.copyOf().apply { this[lastIndex] = (this[lastIndex] + 1).toByte() },
-          )
+            fixture.userSignature.copyOf().apply {
+              this[lastIndex] = (this[lastIndex] + 1).toByte()
+            },
+          ),
       ) shouldBe false
       verify(
         signature =
@@ -219,7 +216,7 @@ class PasskeyVerificationTest :
             fixture.authenticatorData,
             fixture.clientDataJson,
             fixture.userSignature.copyOf().apply { this[1] = (this[1] + 1).toByte() },
-          )
+          ),
       ) shouldBe false
       verify(
         signature =
@@ -227,7 +224,7 @@ class PasskeyVerificationTest :
             fixture.authenticatorData,
             fixture.clientDataJson,
             fixture.userSignature.copyOf().apply { this[33] = (this[33] + 1).toByte() },
-          )
+          ),
       ) shouldBe false
     }
 

@@ -25,7 +25,7 @@ class TransactionWaitTest :
             GetTransactionBlockQuery.Transaction(
               "Transaction",
               RPC_TRANSACTION_FIELDS("digest", null, null, emptyList(), null),
-            )
+            ),
           )
 
         val result =

@@ -225,7 +225,7 @@ internal fun interface GraphqlClientProvider {
 
 /** Runtime dependencies used by GraphQL operations. */
 internal class GraphqlRuntime(
-  private val clientProvider: GraphqlClientProvider = GraphqlClientProvider(::getGraphqlClient)
+  private val clientProvider: GraphqlClientProvider = GraphqlClientProvider(::getGraphqlClient),
 ) {
   fun client(config: SuiConfig): ApolloClient = clientProvider.client(config)
 

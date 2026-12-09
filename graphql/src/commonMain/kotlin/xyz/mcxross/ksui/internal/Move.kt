@@ -66,7 +66,8 @@ internal suspend fun getNormalizedMoveModulesByPackage(
   cursor: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<GetNormalizedMoveModulesByPackageQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(GetNormalizedMoveModulesByPackageQuery(packageId, Optional.presentIfNotNull(cursor)))
 }
   .toResult()
@@ -105,7 +106,8 @@ internal suspend fun paginateMoveModuleLists(
   afterEnums: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
 ): Result<PaginateMoveModuleListsQuery.Data?, SuiError> = handleQuery {
-  runtime.client(config)
+  runtime
+    .client(config)
     .query(
       PaginateMoveModuleListsQuery(
         packageId,

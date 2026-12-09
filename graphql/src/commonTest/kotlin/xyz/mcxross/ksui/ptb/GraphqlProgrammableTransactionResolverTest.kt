@@ -27,7 +27,7 @@ private class FakeResolutionDataSource : GraphqlResolutionDataSource {
   var objectOptions: ObjectDataOptions? = null
 
   override suspend fun getNormalizedMoveFunction(
-    target: String
+    target: String,
   ): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> {
     signatureCalls += 1
     return signatureResult
@@ -60,9 +60,9 @@ private fun signature(vararg parameters: Any): GetNormalizedMoveFunctionQuery.Da
           GetNormalizedMoveFunctionQuery.Module(
             fileFormatVersion = 6,
             function = GetNormalizedMoveFunctionQuery.Function("MoveFunction", fields),
-          )
+          ),
         ),
-    )
+    ),
   )
 }
 
@@ -74,7 +74,7 @@ private fun moveCall(function: String = "transfer"): Command.MoveCall =
       function = function,
       typeArguments = emptyList(),
       arguments = listOf(Argument.Input(1u), Argument.Input(2u)),
-    )
+    ),
   )
 
 private fun owner(type: String, sharedVersion: String? = null): RPC_OBJECT_FIELDS.Owner {
@@ -90,7 +90,10 @@ private fun owner(type: String, sharedVersion: String? = null): RPC_OBJECT_FIELD
   return RPC_OBJECT_FIELDS.Owner(type, ownerFields)
 }
 
-private fun resolvedObject(id: String, owner: RPC_OBJECT_FIELDS.Owner): MultiGetObjectsQuery.MultiGetObject =
+private fun resolvedObject(
+  id: String,
+  owner: RPC_OBJECT_FIELDS.Owner,
+): MultiGetObjectsQuery.MultiGetObject =
   MultiGetObjectsQuery.MultiGetObject(
     "Object",
     RPC_OBJECT_FIELDS(
@@ -108,8 +111,7 @@ class GraphqlProgrammableTransactionResolverTest :
   StringSpec({
     "mutable input discovery skips non-calls and caches function signatures" {
       val source = FakeResolutionDataSource()
-      source.signatureResult =
-        Result.Ok(signature(mapOf("ref" to "&mut"), mapOf("ref" to "&")))
+      source.signatureResult = Result.Ok(signature(mapOf("ref" to "&mut"), mapOf("ref" to "&")))
       val resolver = GraphqlProgrammableTransactionResolver(source)
 
       val indexes =
@@ -118,7 +120,7 @@ class GraphqlProgrammableTransactionResolverTest :
             Command.TransferObjects(emptyList(), Argument.Input(0u)),
             moveCall(),
             moveCall(),
-          )
+          ),
         )
 
       indexes shouldContainExactly setOf(1)
@@ -134,8 +136,8 @@ class GraphqlProgrammableTransactionResolverTest :
               resolvedObject("0x1", owner("Shared", "7")),
               resolvedObject("0x2", owner("AddressOwner")),
               null,
-            )
-          )
+            ),
+          ),
         )
       val resolver = GraphqlProgrammableTransactionResolver(source)
 
@@ -146,10 +148,8 @@ class GraphqlProgrammableTransactionResolverTest :
           "0x${"1".padStart(64, '0')}",
           "0x${"2".padStart(64, '0')}",
         )
-      objects.getValue("0x${"1".padStart(64, '0')}").owner shouldBe
-        ResolvedObjectOwner.Shared(7)
-      objects.getValue("0x${"2".padStart(64, '0')}").owner shouldBe
-        ResolvedObjectOwner.AddressOwner
+      objects.getValue("0x${"1".padStart(64, '0')}").owner shouldBe ResolvedObjectOwner.Shared(7)
+      objects.getValue("0x${"2".padStart(64, '0')}").owner shouldBe ResolvedObjectOwner.AddressOwner
       source.objectOptions shouldBe ObjectDataOptions(showOwner = true)
     }
 
@@ -182,7 +182,8 @@ class GraphqlProgrammableTransactionResolverTest :
           GraphqlProgrammableTransactionResolver(signatureFailure)
             .mutableInputIndexes(listOf(moveCall()))
         }
-        .message shouldBe "Failed to get function signature for 0x${"2".padStart(64, '0')}::coin::transfer"
+        .message shouldBe
+        "Failed to get function signature for 0x${"2".padStart(64, '0')}::coin::transfer"
 
       val objectFailure = FakeResolutionDataSource()
       objectFailure.objectResult = Result.Err(failure)

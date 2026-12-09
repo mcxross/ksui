@@ -57,8 +57,7 @@ class GrpcSuiConfigTest :
         GrpcEndpoint("node.example", 9443, usePlaintext = false)
       GrpcEndpoint.fromUrl("https://[::1]:8443") shouldBe
         GrpcEndpoint("::1", 8443, usePlaintext = false)
-      GrpcEndpoint.fromUrl("https://[::1]") shouldBe
-        GrpcEndpoint("::1", 443, usePlaintext = false)
+      GrpcEndpoint.fromUrl("https://[::1]") shouldBe GrpcEndpoint("::1", 443, usePlaintext = false)
     }
 
     "GrpcEndpoint and SuiGrpcClient reject invalid ports and CRLF headers" {

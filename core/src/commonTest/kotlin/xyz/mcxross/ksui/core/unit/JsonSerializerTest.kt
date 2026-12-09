@@ -3,9 +3,7 @@ package xyz.mcxross.ksui.core.unit
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.DataTransactionInput
@@ -111,7 +109,8 @@ class JsonSerializerTest :
 
       cases.forEach { (json, expected) ->
         val decoded = Json.decodeFromString(MoveNormalizedFunctionParameterSerializer, json)
-        val actual = if (decoded is MoveFunctionParameter.Vector) decoded.of.toString() else decoded.toString()
+        val actual =
+          if (decoded is MoveFunctionParameter.Vector) decoded.of.toString() else decoded.toString()
         actual shouldBe expected
       }
 
@@ -138,12 +137,15 @@ class JsonSerializerTest :
       val decoded =
         Json.decodeFromString(
           TransactionListSerializer,
-          """[
-            {"MoveCall":{"package":"0x2","module":"coin","function":"transfer","type_arguments":["u64"]}},
-            {"MoveCall":{}},
-            {"SplitCoins":[]},
-            {"Unknown":true}
-          ]""".trimIndent(),
+          """
+          [
+                      {"MoveCall":{"package":"0x2","module":"coin","function":"transfer","type_arguments":["u64"]}},
+                      {"MoveCall":{}},
+                      {"SplitCoins":[]},
+                      {"Unknown":true}
+                    ]
+          """
+            .trimIndent(),
         )
 
       decoded[0] shouldBe TransactionKind.MoveCall("0x2", "coin", "transfer", listOf("u64"))
@@ -164,11 +166,12 @@ class JsonSerializerTest :
           TransactionKind.TransferSui("0x1", 1),
           TransactionKind.SplitCoin(emptyList()),
           TransactionKind.DefaultTransaction("default"),
-          TransactionKind.ProgrammableTransaction(ProgrammableTransaction(emptyList(), emptyList())),
+          TransactionKind.ProgrammableTransaction(
+            ProgrammableTransaction(emptyList(), emptyList()),
+          ),
         )
 
-      Json.encodeToString(TransactionListSerializer, kinds) shouldBe
-        "[{},{},{},{},{},{},{},{},{}]"
+      Json.encodeToString(TransactionListSerializer, kinds) shouldBe "[{},{},{},{},{},{},{},{},{}]"
     }
 
     "transaction filter serializer covers supported and rejected filters" {
