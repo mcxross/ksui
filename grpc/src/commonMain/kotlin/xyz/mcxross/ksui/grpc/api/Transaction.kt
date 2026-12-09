@@ -11,7 +11,13 @@ import sui.rpc.v2.SimulateTransactionResponse
 import sui.rpc.v2.Transaction as GrpcTransaction
 import sui.rpc.v2.UserSignature
 import xyz.mcxross.ksui.core.exception.SuiError
+import xyz.mcxross.ksui.core.model.AccountAddress
+import xyz.mcxross.ksui.core.model.GasConfig
 import xyz.mcxross.ksui.core.model.Result
+import xyz.mcxross.ksui.core.model.TransactionData
+import xyz.mcxross.ksui.core.model.TransactionDataComposer
+import xyz.mcxross.ksui.core.ptb.ProgrammableTransaction
+import xyz.mcxross.ksui.grpc.internal.GrpcGasEnvironment
 import xyz.mcxross.ksui.grpc.internal.GrpcRuntime
 import xyz.mcxross.ksui.grpc.internal.batchGetTransactions as internalBatchGetTransactions
 import xyz.mcxross.ksui.grpc.internal.executeTransaction as internalExecuteTransaction
@@ -22,7 +28,7 @@ import xyz.mcxross.ksui.grpc.protocol.Transaction as TransactionProtocol
 
 internal class Transaction(private val runtime: GrpcRuntime) : TransactionProtocol {
   override suspend fun getTransaction(
-    request: GetTransactionRequest
+    request: GetTransactionRequest,
   ): Result<GetTransactionResponse, SuiError> = handleGrpc {
     internalGetTransaction(runtime, request)
   }
@@ -42,7 +48,7 @@ internal class Transaction(private val runtime: GrpcRuntime) : TransactionProtoc
   }
 
   override suspend fun executeTransaction(
-    request: ExecuteTransactionRequest
+    request: ExecuteTransactionRequest,
   ): Result<ExecuteTransactionResponse, SuiError> = handleGrpc {
     internalExecuteTransaction(runtime, request)
   }
@@ -64,7 +70,7 @@ internal class Transaction(private val runtime: GrpcRuntime) : TransactionProtoc
   }
 
   override suspend fun simulateTransaction(
-    request: SimulateTransactionRequest
+    request: SimulateTransactionRequest,
   ): Result<SimulateTransactionResponse, SuiError> = handleGrpc {
     internalSimulateTransaction(runtime, request)
   }
@@ -85,5 +91,13 @@ internal class Transaction(private val runtime: GrpcRuntime) : TransactionProtoc
     doGasSelection: Boolean?,
   ): Result<SimulateTransactionResponse, SuiError> = handleGrpc {
     internalSimulateTransaction(runtime, transactionBytes, readMask, checks, doGasSelection)
+  }
+
+  override suspend fun buildTransaction(
+    sender: AccountAddress,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig,
+  ): Result<TransactionData, SuiError> = handleGrpc {
+    TransactionDataComposer.programmable(sender, ptb, gas, GrpcGasEnvironment(runtime))
   }
 }

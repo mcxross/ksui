@@ -15,16 +15,20 @@
  */
 package xyz.mcxross.ksui.api
 
+import kotlinx.coroutines.flow.Flow
 import xyz.mcxross.ksui.core.account.Account
 import xyz.mcxross.ksui.core.exception.SdkErrorDetail
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.ExecuteTransactionBlockResponseOptions
+import xyz.mcxross.ksui.core.model.GasConfig
 import xyz.mcxross.ksui.core.model.GasLessTransactionData
 import xyz.mcxross.ksui.core.model.Option
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.SuiConfig
 import xyz.mcxross.ksui.core.model.TransactionBlockResponseOptions
+import xyz.mcxross.ksui.core.model.TransactionData
+import xyz.mcxross.ksui.core.model.TransactionDataComposer
 import xyz.mcxross.ksui.core.model.TransactionExpiration
 import xyz.mcxross.ksui.core.model.TransactionMetaData
 import xyz.mcxross.ksui.core.ptb.ProgrammableTransaction
@@ -33,6 +37,8 @@ import xyz.mcxross.ksui.generated.ExecuteTransactionBlockMutation
 import xyz.mcxross.ksui.generated.GetTransactionBlockQuery
 import xyz.mcxross.ksui.generated.PaginateTransactionBlockListsQuery
 import xyz.mcxross.ksui.generated.QueryTransactionBlocksQuery
+import xyz.mcxross.ksui.generated.SubscribeTransactionsSubscription
+import xyz.mcxross.ksui.internal.GraphqlGasEnvironment
 import xyz.mcxross.ksui.internal.devInspectTransactionBlock
 import xyz.mcxross.ksui.internal.dryRunTransactionBlock
 import xyz.mcxross.ksui.internal.executeTransactionBlock
@@ -41,6 +47,7 @@ import xyz.mcxross.ksui.internal.getTransactionBlock
 import xyz.mcxross.ksui.internal.paginateTransactionBlockLists
 import xyz.mcxross.ksui.internal.queryTransactionBlocks
 import xyz.mcxross.ksui.internal.signAndSubmitTransaction
+import xyz.mcxross.ksui.internal.subscribeTransactions
 import xyz.mcxross.ksui.model.TransactionBlockFilter
 import xyz.mcxross.ksui.protocol.Transaction
 
@@ -52,6 +59,12 @@ import xyz.mcxross.ksui.protocol.Transaction
  * @property config The [SuiConfig] object specifying the RPC endpoint and connection settings.
  */
 class Transaction(val config: SuiConfig) : Transaction {
+
+  override fun subscribeTransactionBlocks(
+    filter: TransactionBlockFilter?,
+    after: String?,
+  ): Flow<Result<SubscribeTransactionsSubscription.Data?, SuiError>> =
+    subscribeTransactions(config, filter, after)
 
   /**
    * Creates a cryptographic signature for a given message using a signer's private key.
@@ -141,7 +154,22 @@ class Transaction(val config: SuiConfig) : Transaction {
     gasBudget: ULong,
     options: ExecuteTransactionBlockResponseOptions,
   ): Result<ExecuteTransactionBlockMutation.Data?, SuiError> =
-    signAndSubmitTransaction(config, signer, ptb, gasBudget, options)
+    signAndSubmitTransaction(config, signer, ptb, GasConfig(budget = gasBudget), options)
+
+  override suspend fun signAndExecuteTransactionBlock(
+    signer: Account,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig,
+    options: ExecuteTransactionBlockResponseOptions,
+  ): Result<ExecuteTransactionBlockMutation.Data?, SuiError> =
+    signAndSubmitTransaction(config, signer, ptb, gas, options)
+
+  override suspend fun buildTransactionBlock(
+    sender: AccountAddress,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig,
+  ): TransactionData =
+    TransactionDataComposer.programmable(sender, ptb, gas, GraphqlGasEnvironment(config))
 
   override suspend fun sponsoredTransaction(
     ptb: ProgrammableTransaction,

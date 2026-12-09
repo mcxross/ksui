@@ -11,11 +11,15 @@ import sui.rpc.v2.SimulateTransactionResponse
 import sui.rpc.v2.Transaction as GrpcTransaction
 import sui.rpc.v2.UserSignature
 import xyz.mcxross.ksui.core.exception.SuiError
+import xyz.mcxross.ksui.core.model.AccountAddress
+import xyz.mcxross.ksui.core.model.GasConfig
 import xyz.mcxross.ksui.core.model.Result
+import xyz.mcxross.ksui.core.model.TransactionData
+import xyz.mcxross.ksui.core.ptb.ProgrammableTransaction
 
 interface Transaction {
   suspend fun getTransaction(
-    request: GetTransactionRequest
+    request: GetTransactionRequest,
   ): Result<GetTransactionResponse, SuiError>
 
   suspend fun getTransaction(
@@ -29,7 +33,7 @@ interface Transaction {
   ): Result<BatchGetTransactionsResponse, SuiError>
 
   suspend fun executeTransaction(
-    request: ExecuteTransactionRequest
+    request: ExecuteTransactionRequest,
   ): Result<ExecuteTransactionResponse, SuiError>
 
   suspend fun executeTransaction(
@@ -45,7 +49,7 @@ interface Transaction {
   ): Result<ExecuteTransactionResponse, SuiError>
 
   suspend fun simulateTransaction(
-    request: SimulateTransactionRequest
+    request: SimulateTransactionRequest,
   ): Result<SimulateTransactionResponse, SuiError>
 
   suspend fun simulateTransaction(
@@ -61,4 +65,10 @@ interface Transaction {
     checks: SimulateTransactionRequest.TransactionChecks? = null,
     doGasSelection: Boolean? = null,
   ): Result<SimulateTransactionResponse, SuiError>
+
+  suspend fun buildTransaction(
+    sender: AccountAddress,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig = GasConfig(),
+  ): Result<TransactionData, SuiError>
 }

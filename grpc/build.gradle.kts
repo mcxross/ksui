@@ -53,9 +53,6 @@ kotlin {
   }
 
   macosArm64()
-  tvosArm64()
-  watchosArm32()
-  watchosArm64()
 
   applyDefaultHierarchyTemplate()
 
@@ -70,6 +67,7 @@ kotlin {
   sourceSets {
     commonMain {
       proto {
+        // sui/rpc/v2 is copied unchanged from MystenLabs/sui-apis@d1769c13 (2026-11-24).
         fileImports.from(fileTree("src/commonMain/proto") { include("google/protobuf/**/*.proto") })
         include("google/rpc/error_details.proto")
         include("google/rpc/status.proto")
@@ -120,11 +118,9 @@ kotlin {
       implementation(libs.kotest.assertions.core)
     }
     androidMain.dependencies { implementation(libs.grpc.okhttp) }
-    jvmMain.dependencies {
-      implementation(libs.grpc.netty)
-      implementation(libs.logback.classic)
-    }
+    jvmMain.dependencies { implementation(libs.grpc.netty) }
     jvmTest.dependencies {
+      runtimeOnly(libs.logback.classic)
       implementation(libs.kotlinx.rpc.grpc.server)
       implementation(libs.kotest.runner.junit5)
       implementation(libs.kotlin.test.junit5)
@@ -210,7 +206,7 @@ mavenPublishing {
       javadocJar = JavadocJar.Dokka("dokkaGenerate"),
       sourcesJar = true,
       androidVariantsToPublish = listOf("debug", "release"),
-    )
+    ),
   )
 
   pom {

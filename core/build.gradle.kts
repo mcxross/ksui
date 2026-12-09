@@ -43,9 +43,6 @@ kotlin {
   }
 
   macosArm64()
-  tvosArm64()
-  watchosArm32()
-  watchosArm64()
 
   applyDefaultHierarchyTemplate()
 
@@ -58,10 +55,15 @@ kotlin {
   }
 
   sourceSets {
-    val androidJvmMain by creating {
+    val fastkryptoMain by creating {
       dependsOn(commonMain.get())
+      dependencies { implementation(libs.fastkrypto) }
+    }
+    val androidJvmMain by creating {
+      dependsOn(fastkryptoMain)
       dependencies { implementation(libs.bouncycastle.bcprov) }
     }
+    val appleMain by getting { dependsOn(fastkryptoMain) }
     val androidMain by getting {
       dependsOn(androidJvmMain)
       dependencies {
@@ -90,7 +92,6 @@ kotlin {
     val jvmMain by getting {
       dependsOn(androidJvmMain)
       dependencies {
-        implementation(libs.logback.classic)
         implementation(libs.fastkrypto.jvm)
       }
     }
@@ -162,7 +163,7 @@ mavenPublishing {
       javadocJar = JavadocJar.Dokka("dokkaGenerate"),
       sourcesJar = true,
       androidVariantsToPublish = listOf("debug", "release"),
-    )
+    ),
   )
 
   pom {

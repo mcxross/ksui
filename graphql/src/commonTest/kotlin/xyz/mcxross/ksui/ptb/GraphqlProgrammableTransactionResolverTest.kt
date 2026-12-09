@@ -159,13 +159,21 @@ class GraphqlProgrammableTransactionResolverTest :
     }
 
     "unsupported owners and upstream errors fail with context" {
+      val immutable = FakeResolutionDataSource()
+      immutable.objectResult =
+        Result.Ok(MultiGetObjectsQuery.Data(listOf(resolvedObject("0x1", owner("Immutable")))))
+      GraphqlProgrammableTransactionResolver(immutable)
+        .resolveObjects(listOf("0x1"))
+        .getValue("0x${"1".padStart(64, '0')}")
+        .owner shouldBe ResolvedObjectOwner.Immutable
+
       val unsupported = FakeResolutionDataSource()
       unsupported.objectResult =
-        Result.Ok(MultiGetObjectsQuery.Data(listOf(resolvedObject("0x1", owner("Immutable")))))
+        Result.Ok(MultiGetObjectsQuery.Data(listOf(resolvedObject("0x1", owner("ObjectOwner")))))
       shouldThrow<IllegalStateException> {
           GraphqlProgrammableTransactionResolver(unsupported).resolveObjects(listOf("0x1"))
         }
-        .message shouldBe "Unsupported object owner type: Immutable"
+        .message shouldBe "Unsupported object owner type: ObjectOwner"
 
       val failure = SuiError(listOf(SdkErrorDetail(message = "upstream")))
       val signatureFailure = FakeResolutionDataSource()

@@ -31,7 +31,7 @@ internal fun <T> Flow<T>.asGrpcResult(): Flow<Result<T, SuiError>> =
       emit(Result.Err(e.toSuiError()))
     }
 
-private fun Exception.toSuiError(): SuiError =
+internal fun Exception.toSuiError(): SuiError =
   when (this) {
     is GrpcStatusException -> {
       val code = status.statusCode
@@ -46,8 +46,8 @@ private fun Exception.toSuiError(): SuiError =
                 "grpcStatus" to code.value,
                 "exception" to "GrpcStatusException",
               ),
-          )
-        )
+          ),
+        ),
       )
     }
     else ->
@@ -56,7 +56,7 @@ private fun Exception.toSuiError(): SuiError =
           SdkErrorDetail(
             message = "gRPC client request failed: ${message ?: "unknown error"}",
             extensions = mapOf("exception" to "Throwable"),
-          )
-        )
+          ),
+        ),
       )
   }

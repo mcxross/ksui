@@ -27,8 +27,10 @@ internal suspend fun resolveNameServiceAddress(
   config: SuiConfig,
   domain: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<ResolveNameServiceAddressQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(ResolveNameServiceAddressQuery(domain)) }.toResult()
+): Result<ResolveNameServiceAddressQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(ResolveNameServiceAddressQuery(domain))
+}
+  .toResult()
 
 internal suspend fun resolveNameServiceNames(
   config: SuiConfig,
@@ -36,6 +38,7 @@ internal suspend fun resolveNameServiceNames(
   limit: Int? = null,
   cursor: String? = null,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<ResolveNameServiceNamesQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(ResolveNameServiceNamesQuery(address.toString())) }
-    .toResult()
+): Result<ResolveNameServiceNamesQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(ResolveNameServiceNamesQuery(address.toString()))
+}
+  .toResult()

@@ -26,6 +26,9 @@ import sui.rpc.v2.GetCheckpointResponseInternal
 import sui.rpc.v2.GetEpochRequest
 import sui.rpc.v2.GetEpochResponse
 import sui.rpc.v2.GetEpochResponseInternal
+import sui.rpc.v2.GetProtocolConfigRequest
+import sui.rpc.v2.GetProtocolConfigResponse
+import sui.rpc.v2.GetProtocolConfigResponseInternal
 import sui.rpc.v2.GetObjectRequest
 import sui.rpc.v2.GetObjectRequestInternal
 import sui.rpc.v2.GetObjectResponse
@@ -42,6 +45,8 @@ import sui.rpc.v2.ListCheckpointsRequest
 import sui.rpc.v2.ListCheckpointsResponse
 import sui.rpc.v2.ListEventsRequest
 import sui.rpc.v2.ListEventsResponse
+import sui.rpc.v2.ListObjectVersionsRequest
+import sui.rpc.v2.ListObjectVersionsResponse
 import sui.rpc.v2.ListTransactionsRequest
 import sui.rpc.v2.ListTransactionsResponse
 import sui.rpc.v2.SimulateTransactionRequest
@@ -102,6 +107,14 @@ private class RecordingLedgerService : LedgerService {
     epochRequest = message
     return GetEpochResponseInternal()
   }
+
+  override fun ListObjectVersions(
+    message: ListObjectVersionsRequest
+  ): Flow<ListObjectVersionsResponse> = emptyFlow()
+
+  override suspend fun GetProtocolConfig(
+    message: GetProtocolConfigRequest
+  ): GetProtocolConfigResponse = GetProtocolConfigResponseInternal()
 
   override fun ListCheckpoints(message: ListCheckpointsRequest): Flow<ListCheckpointsResponse> =
     emptyFlow()

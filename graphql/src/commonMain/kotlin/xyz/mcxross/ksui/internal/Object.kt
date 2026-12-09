@@ -36,23 +36,22 @@ internal suspend fun getObject(
   id: String,
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetObjectQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          GetObjectQuery(
-            id,
-            showBcs = Optional.presentIfNotNull(option.showBcs),
-            showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
-            showContent = Optional.presentIfNotNull(option.showContent),
-            showDisplay = Optional.presentIfNotNull(option.showDisplay),
-            showType = Optional.presentIfNotNull(option.showType),
-            showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
-          )
-        )
-    }
-    .toResult()
+): Result<GetObjectQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      GetObjectQuery(
+        id,
+        showBcs = Optional.presentIfNotNull(option.showBcs),
+        showOwner = Optional.presentIfNotNull(option.showOwner),
+        showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
+        showContent = Optional.presentIfNotNull(option.showContent),
+        showDisplay = Optional.presentIfNotNull(option.showDisplay),
+        showType = Optional.presentIfNotNull(option.showType),
+        showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
+      ),
+    )
+}
+  .toResult()
 
 internal suspend fun getOwnedObjects(
   config: SuiConfig,
@@ -61,50 +60,76 @@ internal suspend fun getOwnedObjects(
   cursor: String?,
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetOwnedObjectsQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          GetOwnedObjectsQuery(
-            owner.toString(),
-            limit = Optional.presentIfNotNull(limit),
-            cursor = Optional.presentIfNotNull(cursor),
-            showBcs = Optional.presentIfNotNull(option.showBcs),
-            showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
-            showContent = Optional.presentIfNotNull(option.showContent),
-            showDisplay = Optional.presentIfNotNull(option.showDisplay),
-            showType = Optional.presentIfNotNull(option.showType),
-            showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
-          )
-        )
-    }
-    .toResult()
+): Result<GetOwnedObjectsQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      GetOwnedObjectsQuery(
+        owner.toString(),
+        limit = Optional.presentIfNotNull(limit),
+        cursor = Optional.presentIfNotNull(cursor),
+        showBcs = Optional.presentIfNotNull(option.showBcs),
+        showOwner = Optional.presentIfNotNull(option.showOwner),
+        showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
+        showContent = Optional.presentIfNotNull(option.showContent),
+        showDisplay = Optional.presentIfNotNull(option.showDisplay),
+        showType = Optional.presentIfNotNull(option.showType),
+        showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
+      ),
+    )
+}
+  .toResult()
 
+/**
+ * Keys per multiGetObjects request. The mainnet and testnet services reject any request larger than
+ * `serviceConfig.maxQueryPayloadSize` (5,000 bytes); with this query each key adds about 81 bytes,
+ * so 40 keys fit and about 45 do not (measured 2026-11-25). `maxMultiGetSize` (200) is not the
+ * binding limit. 32 leaves headroom for longer headers and future fields.
+ */
+internal const val MULTI_GET_OBJECTS_BATCH_SIZE = 32
+
+// `limit` and `cursor` are accepted for API compatibility only: multiGetObjects takes just `keys`.
 internal suspend fun multiGetObjects(
   config: SuiConfig,
   ids: List<String>,
-  limit: Int?,
-  cursor: String?,
+  @Suppress("UNUSED_PARAMETER") limit: Int?,
+  @Suppress("UNUSED_PARAMETER") cursor: String?,
   options: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<MultiGetObjectsQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          MultiGetObjectsQuery(
-            ids.map { ObjectKey(it) },
-            showBcs = Optional.presentIfNotNull(options.showBcs),
-            showOwner = Optional.presentIfNotNull(options.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(options.showPreviousTransaction),
-            showContent = Optional.presentIfNotNull(options.showContent),
-            showDisplay = Optional.presentIfNotNull(options.showDisplay),
-            showType = Optional.presentIfNotNull(options.showType),
-            showStorageRebate = Optional.presentIfNotNull(options.showStorageRebate),
-          )
-        )
+): Result<MultiGetObjectsQuery.Data?, SuiError> {
+  if (ids.size <= MULTI_GET_OBJECTS_BATCH_SIZE) {
+    return multiGetObjectsBatch(config, ids, options, runtime)
+  }
+  val objects = ArrayList<MultiGetObjectsQuery.MultiGetObject?>(ids.size)
+  for (batch in ids.chunked(MULTI_GET_OBJECTS_BATCH_SIZE)) {
+    when (val result = multiGetObjectsBatch(config, batch, options, runtime)) {
+      is Result.Ok -> objects += result.value?.multiGetObjects.orEmpty()
+      is Result.Err -> return result
     }
-    .toResult()
+  }
+  return Result.Ok(MultiGetObjectsQuery.Data(objects))
+}
+
+private suspend fun multiGetObjectsBatch(
+  config: SuiConfig,
+  ids: List<String>,
+  options: ObjectDataOptions,
+  runtime: GraphqlRuntime = GraphqlRuntime.Default,
+): Result<MultiGetObjectsQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      MultiGetObjectsQuery(
+        ids.map { ObjectKey(it) },
+        showBcs = Optional.presentIfNotNull(options.showBcs),
+        showOwner = Optional.presentIfNotNull(options.showOwner),
+        showPreviousTransaction = Optional.presentIfNotNull(options.showPreviousTransaction),
+        showContent = Optional.presentIfNotNull(options.showContent),
+        showDisplay = Optional.presentIfNotNull(options.showDisplay),
+        showType = Optional.presentIfNotNull(options.showType),
+        showStorageRebate = Optional.presentIfNotNull(options.showStorageRebate),
+      ),
+    )
+}
+  .toResult()
 
 internal suspend fun tryGetPastObject(
   config: SuiConfig,
@@ -112,33 +137,33 @@ internal suspend fun tryGetPastObject(
   version: Int?,
   option: ObjectDataOptions,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<TryGetPastObjectQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          TryGetPastObjectQuery(
-            id,
-            version = Optional.presentIfNotNull(version),
-            showBcs = Optional.presentIfNotNull(option.showBcs),
-            showOwner = Optional.presentIfNotNull(option.showOwner),
-            showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
-            showContent = Optional.presentIfNotNull(option.showContent),
-            showDisplay = Optional.presentIfNotNull(option.showDisplay),
-            showType = Optional.presentIfNotNull(option.showType),
-            showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
-          )
-        )
-    }
-    .toResult()
+): Result<TryGetPastObjectQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      TryGetPastObjectQuery(
+        id,
+        version = Optional.presentIfNotNull(version),
+        showBcs = Optional.presentIfNotNull(option.showBcs),
+        showOwner = Optional.presentIfNotNull(option.showOwner),
+        showPreviousTransaction = Optional.presentIfNotNull(option.showPreviousTransaction),
+        showContent = Optional.presentIfNotNull(option.showContent),
+        showDisplay = Optional.presentIfNotNull(option.showDisplay),
+        showType = Optional.presentIfNotNull(option.showType),
+        showStorageRebate = Optional.presentIfNotNull(option.showStorageRebate),
+      ),
+    )
+}
+  .toResult()
 
 internal suspend fun getDynamicFieldObject(
   config: SuiConfig,
   parentId: String,
   name: DynamicFieldName,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetDynamicFieldObjectQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(GetDynamicFieldObjectQuery(parentId, name)) }
-    .toResult()
+): Result<GetDynamicFieldObjectQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetDynamicFieldObjectQuery(parentId, name))
+}
+  .toResult()
 
 internal suspend fun getDynamicFields(
   config: SuiConfig,
@@ -146,15 +171,14 @@ internal suspend fun getDynamicFields(
   first: Int?,
   cursor: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetDynamicFieldsQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          GetDynamicFieldsQuery(
-            parentId,
-            first = Optional.presentIfNotNull(first),
-            cursor = Optional.presentIfNotNull(cursor),
-          )
-        )
-    }
-    .toResult()
+): Result<GetDynamicFieldsQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      GetDynamicFieldsQuery(
+        parentId,
+        first = Optional.presentIfNotNull(first),
+        cursor = Optional.presentIfNotNull(cursor),
+      ),
+    )
+}
+  .toResult()

@@ -28,7 +28,7 @@ interface Object {
   ): Result<BatchGetObjectsResponse, SuiError>
 
   suspend fun listDynamicFields(
-    request: ListDynamicFieldsRequest
+    request: ListDynamicFieldsRequest,
   ): Result<ListDynamicFieldsResponse, SuiError>
 
   suspend fun listDynamicFields(
@@ -39,7 +39,7 @@ interface Object {
   ): Result<ListDynamicFieldsResponse, SuiError>
 
   suspend fun listOwnedObjects(
-    request: ListOwnedObjectsRequest
+    request: ListOwnedObjectsRequest,
   ): Result<ListOwnedObjectsResponse, SuiError>
 
   suspend fun listOwnedObjects(

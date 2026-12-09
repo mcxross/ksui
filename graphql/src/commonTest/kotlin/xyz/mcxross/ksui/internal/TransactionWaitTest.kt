@@ -11,6 +11,7 @@ import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.SuiConfig
 import xyz.mcxross.ksui.core.model.TransactionBlockResponseOptions
 import xyz.mcxross.ksui.generated.GetTransactionBlockQuery
+import xyz.mcxross.ksui.generated.fragment.RPC_TRANSACTION_FIELDS
 
 private val pending = Result.Err(SuiError(listOf(SdkErrorDetail(message = "not indexed"))))
 
@@ -19,7 +20,13 @@ class TransactionWaitTest :
     "waitForTransaction retries with virtual time and returns the first success" {
       runTest {
         var attempts = 0
-        val data = GetTransactionBlockQuery.Data(null)
+        val data =
+          GetTransactionBlockQuery.Data(
+            GetTransactionBlockQuery.Transaction(
+              "Transaction",
+              RPC_TRANSACTION_FIELDS("digest", null, null, emptyList(), null),
+            )
+          )
 
         val result =
           waitForTransaction(
@@ -30,7 +37,11 @@ class TransactionWaitTest :
             pollInterval = 250,
             lookup = { _, _, _ ->
               attempts += 1
-              if (attempts == 3) Result.Ok(data) else pending
+              when (attempts) {
+                1 -> pending
+                2 -> Result.Ok(GetTransactionBlockQuery.Data(null))
+                else -> Result.Ok(data)
+              }
             },
           )
 

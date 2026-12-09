@@ -4,6 +4,14 @@ on:
   push:
     branches: [ main, snapshot ]
 
+permissions:
+  contents: read
+
+# Never run two publishes for the same branch at once, and never cancel one halfway.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
     runs-on: macos-latest
@@ -12,15 +20,24 @@ jobs:
     env:
       EXPECTED_RELEASE_SHA: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
 
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
       - name: Set up JDK 17
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Cache Konan
+        uses: ./.github/actions/cache-konan
+
+      - name: Cache Gradle
+        uses: ./.github/actions/cache-gradle
 
       - name: Grant execute permissions to publish script
         run: chmod +x ./scripts/release

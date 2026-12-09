@@ -23,11 +23,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class FaucetRequest(
-  @SerialName("FixedAmountRequest") val fixedAmountRequest: FixedAmountRequest
+  @SerialName("FixedAmountRequest") val fixedAmountRequest: FixedAmountRequest,
 )
 
 @Serializable
 data class FaucetResponse(
-  val transferredGasObjects: List<TransferredGasObject>,
+  val transferredGasObjects: List<TransferredGasObject>? = null,
   val error: String? = null,
 )

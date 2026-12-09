@@ -92,7 +92,7 @@ class GraphqlOperationTest :
           showBalanceChanges = true,
           showObjectChanges = false,
         ),
-        runtime(client),
+        runtime = runtime(client),
       ) shouldBe Result.Ok(data)
     }
 

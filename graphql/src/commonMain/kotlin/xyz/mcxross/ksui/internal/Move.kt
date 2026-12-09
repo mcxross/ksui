@@ -34,11 +34,10 @@ internal suspend fun getMoveFunctionArgTypes(
   module: String,
   function: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetMoveFunctionArgTypesQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config).query(GetMoveFunctionArgTypesQuery(packageId, module, function))
-    }
-    .toResult()
+): Result<GetMoveFunctionArgTypesQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetMoveFunctionArgTypesQuery(packageId, module, function))
+}
+  .toResult()
 
 internal suspend fun getNormalizedMoveFunction(
   config: SuiConfig,
@@ -46,32 +45,31 @@ internal suspend fun getNormalizedMoveFunction(
   module: String,
   function: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config).query(GetNormalizedMoveFunctionQuery(packageId, module, function))
-    }
-    .toResult()
+): Result<GetNormalizedMoveFunctionQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetNormalizedMoveFunctionQuery(packageId, module, function))
+}
+  .toResult()
 
 internal suspend fun getNormalizedMoveModule(
   config: SuiConfig,
   packageId: Any,
   module: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetNormalizedMoveModuleQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(GetNormalizedMoveModuleQuery(packageId, module)) }
-    .toResult()
+): Result<GetNormalizedMoveModuleQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetNormalizedMoveModuleQuery(packageId, module))
+}
+  .toResult()
 
 internal suspend fun getNormalizedMoveModulesByPackage(
   config: SuiConfig,
   packageId: String,
   cursor: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetNormalizedMoveModulesByPackageQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(GetNormalizedMoveModulesByPackageQuery(packageId, Optional.presentIfNotNull(cursor)))
-    }
-    .toResult()
+): Result<GetNormalizedMoveModulesByPackageQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(GetNormalizedMoveModulesByPackageQuery(packageId, Optional.presentIfNotNull(cursor)))
+}
+  .toResult()
 
 internal suspend fun getNormalizedMoveStruct(
   config: SuiConfig,
@@ -79,18 +77,19 @@ internal suspend fun getNormalizedMoveStruct(
   module: String,
   struct: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetNormalizedMoveStructQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config).query(GetNormalizedMoveStructQuery(packageId, module, struct))
-    }
-    .toResult()
+): Result<GetNormalizedMoveStructQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetNormalizedMoveStructQuery(packageId, module, struct))
+}
+  .toResult()
 
 internal suspend fun getTypeLayout(
   config: SuiConfig,
   type: String,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetTypeLayoutQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(GetTypeLayoutQuery(type)) }.toResult()
+): Result<GetTypeLayoutQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetTypeLayoutQuery(type))
+}
+  .toResult()
 
 internal suspend fun paginateMoveModuleLists(
   config: SuiConfig,
@@ -105,22 +104,21 @@ internal suspend fun paginateMoveModuleLists(
   afterFunctions: String?,
   afterEnums: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<PaginateMoveModuleListsQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          PaginateMoveModuleListsQuery(
-            packageId,
-            module,
-            hasMoreFriends,
-            hasMoreStructs,
-            hasMoreFunctions,
-            hasMoreEnums,
-            afterFriends = Optional.presentIfNotNull(afterFriends),
-            afterStructs = Optional.presentIfNotNull(afterStructs),
-            afterFunctions = Optional.presentIfNotNull(afterFunctions),
-            afterEnums = Optional.presentIfNotNull(afterEnums),
-          )
-        )
-    }
-    .toResult()
+): Result<PaginateMoveModuleListsQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      PaginateMoveModuleListsQuery(
+        packageId,
+        module,
+        hasMoreFriends,
+        hasMoreStructs,
+        hasMoreFunctions,
+        hasMoreEnums,
+        afterFriends = Optional.presentIfNotNull(afterFriends),
+        afterStructs = Optional.presentIfNotNull(afterStructs),
+        afterFunctions = Optional.presentIfNotNull(afterFunctions),
+        afterEnums = Optional.presentIfNotNull(afterEnums),
+      ),
+    )
+}
+  .toResult()

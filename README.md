@@ -16,7 +16,6 @@ across Android, iOS, JS, JVM, and native Kotlin targets.
 ![badge-ios](http://img.shields.io/badge/Platform-iOS-orange.svg?logo=apple)
 ![badge-js](http://img.shields.io/badge/Platform-NodeJS-yellow.svg?logo=javascript)
 ![badge-jvm](http://img.shields.io/badge/Platform-JVM-red.svg?logo=openjdk)
-![badge-linux](http://img.shields.io/badge/Platform-Linux-lightgrey.svg?logo=linux)
 ![badge-macos](http://img.shields.io/badge/Platform-macOS-orange.svg?logo=apple)
 
 # Table of contents
@@ -64,7 +63,7 @@ This split keeps the dependency graph explicit so you can add only what you need
 The current snapshot version is:
 
 ```kotlin
-val ksuiVersion = "2.2.8-SNAPSHOT"
+val ksuiVersion = "3.1.0-SNAPSHOT"
 ```
 
 For snapshots, add Sonatype's snapshot repository:
@@ -87,7 +86,7 @@ Add the module you need to the appropriate source set. In most applications,
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("xyz.mcxross.ksui:ksui:2.2.8-SNAPSHOT")
+            implementation("xyz.mcxross.ksui:ksui:3.1.0-SNAPSHOT")
         }
     }
 }
@@ -100,7 +99,7 @@ building, and transaction signing primitives:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("xyz.mcxross.ksui:ksui-core:2.2.8-SNAPSHOT")
+            implementation("xyz.mcxross.ksui:ksui-core:3.1.0-SNAPSHOT")
         }
     }
 }
@@ -112,7 +111,7 @@ Use `ksui-grpc` when you want the gRPC client:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("xyz.mcxross.ksui:ksui-grpc:2.2.8-SNAPSHOT")
+            implementation("xyz.mcxross.ksui:ksui-grpc:3.1.0-SNAPSHOT")
         }
     }
 }
@@ -124,8 +123,8 @@ You can depend on more than one module when needed:
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("xyz.mcxross.ksui:ksui:2.2.8-SNAPSHOT")
-            implementation("xyz.mcxross.ksui:ksui-grpc:2.2.8-SNAPSHOT")
+            implementation("xyz.mcxross.ksui:ksui:3.1.0-SNAPSHOT")
+            implementation("xyz.mcxross.ksui:ksui-grpc:3.1.0-SNAPSHOT")
         }
     }
 }
@@ -137,7 +136,7 @@ For a non-KMP Android app:
 
 ```kotlin
 dependencies {
-    implementation("xyz.mcxross.ksui:ksui-android:2.2.8-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-android:3.1.0-SNAPSHOT")
 }
 ```
 
@@ -145,7 +144,7 @@ For a JVM-only project:
 
 ```kotlin
 dependencies {
-    implementation("xyz.mcxross.ksui:ksui-jvm:2.2.8-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-jvm:3.1.0-SNAPSHOT")
 }
 ```
 
@@ -153,21 +152,21 @@ Platform artifacts are also published for the split modules. For example:
 
 ```kotlin
 dependencies {
-    implementation("xyz.mcxross.ksui:ksui-core-android:2.2.8-SNAPSHOT")
-    implementation("xyz.mcxross.ksui:ksui-grpc-android:2.2.8-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-core-android:3.1.0-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-grpc-android:3.1.0-SNAPSHOT")
 }
 ```
 
 ```kotlin
 dependencies {
-    implementation("xyz.mcxross.ksui:ksui-core-jvm:2.2.8-SNAPSHOT")
-    implementation("xyz.mcxross.ksui:ksui-grpc-jvm:2.2.8-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-core-jvm:3.1.0-SNAPSHOT")
+    implementation("xyz.mcxross.ksui:ksui-grpc-jvm:3.1.0-SNAPSHOT")
 }
 ```
 
-The GraphQL module supports Android, iOS, JS, JVM, macOS, tvOS, and watchOS
+The GraphQL module supports Android, iOS, JS, JVM, and macOS
 targets. The gRPC module is available on the targets supported by kotlinx-rpc
-gRPC in this repo: Android, JVM, iOS, macOS, tvOS, and watchOS. JS is not
+gRPC in this repo: Android, JVM, iOS, and macOS. JS is not
 currently a gRPC target.
 
 ## Quick start
@@ -227,6 +226,32 @@ val balance =
     )
 ```
 
+Subscribe to finalized checkpoints, transactions, or events through the GraphQL
+client. Each stream returns an edge with a cursor. Store the cursor after
+processing an edge, then pass it back when starting a new stream after a
+disconnect:
+
+```kotlin
+var after: String? = loadLastProcessedCursor()
+
+sui.subscribeCheckpoints(after = after).collect { result ->
+    when (result) {
+        is Result.Ok -> {
+            val edge = result.value?.checkpoints ?: return@collect
+            processCheckpoint(edge.node)
+            after = edge.cursor
+            saveLastProcessedCursor(edge.cursor)
+        }
+        is Result.Err -> handleSubscriptionError(result.error)
+    }
+}
+```
+
+`subscribeEvents(filter, after)` and `subscribeTransactionBlocks(filter, after)`
+follow the same pattern. The flows open a WebSocket when collected and close it
+when collection is cancelled. Sui currently provides GraphQL subscriptions on
+Mainnet and Testnet.
+
 Build, sign, and execute a PTB:
 
 ```kotlin
@@ -249,6 +274,28 @@ val transaction = sui.signAndExecuteTransactionBlock(alice, ptb)
 
 When using the GraphQL `ptb` helper, object-string inputs are resolved through
 the configured `Sui` client before the transaction is built.
+
+### Gas payment
+
+An account can hold SUI as coin objects, in its address balance, or both. Pass a
+`GasConfig` and Ksui pays gas from whichever covers the transaction, estimating
+the budget by simulation:
+
+```kotlin
+val transaction = sui.signAndExecuteTransactionBlock(alice, ptb, GasConfig())
+```
+
+With the default `FundingSource.Auto`, gas comes from the sender's address
+balance when it covers the budget. A transaction that uses `Argument.GasCoin`,
+or whose address balance falls short, pays with coin objects instead, and any
+address balance is added to the gas coin. Set `source` to
+`FundingSource.AddressBalance` or `FundingSource.CoinObjects` to force one,
+`budget` or `price` to skip estimation or the reference gas price, or `payment`
+to pick the gas objects yourself. The `gasBudget` overload uses the same
+selection with a fixed budget.
+
+`buildTransactionBlock(sender, ptb, gas)` returns the transaction data without
+signing it, and `SuiGrpcClient.buildTransaction` does the same over gRPC.
 
 ### Core-only transaction building
 
@@ -280,6 +327,67 @@ val config =
 val client = SuiGrpcClient.fromConfig(config)
 val balance = client.getBalance(AccountAddress("0x..."))
 ```
+
+Each unary gRPC call gets a deadline of `ClientConfig.requestTimeout` (10 seconds
+by default) and fails with `DEADLINE_EXCEEDED` when the node doesn't answer in
+time. Streaming calls such as checkpoint subscriptions have no deadline. To
+change it, set `requestTimeout` in `ClientConfig`, or pass `requestTimeout` to
+`SuiGrpcClient.connect` (`null` turns it off).
+
+#### Streaming
+
+`SuiGrpcClient` streams checkpoints, transactions and events as they finalize.
+A Sui subscription always starts at the server's tip and can't resume, so
+`checkpointStream`, `transactionStream` and `eventStream` handle reconnects for
+you. When a stream drops, or when you pass an earlier `resumeFrom`, they replay
+what was missed with the matching List scan, then continue live, with no gaps
+and no duplicates.
+
+```kotlin
+// Transactions that touch my address and call into 0x2::coin, or change my NFT.
+val filter = transactionFilter {
+    anyOf {
+        allOf {
+            affectedAddress(me)
+            moveCall("0x2::coin")
+        }
+        affectedObject(nftId)
+    }
+}
+
+client.transactionStream(resumeFrom = savedPosition, filter = filter).collect { result ->
+    val frame = result.unwrap()
+    frame.item?.let { handle(it) } // null on frames that only move the resume point
+    savedPosition = frame.resumeFrom // persist it to continue here after a restart
+}
+```
+
+Conditions in a filter block must all hold. `anyOf { }` adds alternatives
+(a condition or an `allOf { }` group), and `not { }` negates one condition.
+Transaction filters can use `sender`, `affectedAddress`, `affectedObject`,
+`moveCall`, `emitModule`, `eventType`, `eventStreamHead` and `packageWrite`.
+`eventFilter { }` takes the four that apply to events:
+
+```kotlin
+val stakes = eventFilter {
+    eventType("0x3::validator::StakingRequestEvent")
+    not { sender(myBot) }
+}
+```
+
+The builders check Move paths and types and write addresses in full when the
+filter is built. That matters for raw `TransactionFilter`s too: the server
+rejects short addresses such as `0x2::coin` with `INVALID_ARGUMENT`.
+
+`resumeFrom = null` starts at the live tip, and `StreamPosition.atCheckpoint(n)`
+starts at checkpoint `n`. Transient errors such as `UNAVAILABLE` reconnect
+with backoff (`StreamRetryPolicy`). Errors such as an invalid filter, or a
+resume point the node has already pruned, end the flow with a `Result.Err`.
+The raw `subscribe*` and `list*` calls are also available.
+
+The libraries don't ship a logging backend. Add an SLF4J provider, such as
+`ch.qos.logback:logback-classic`, to your application if you want Ktor and gRPC
+logs on the JVM.
 
 ## What's included
 

@@ -15,15 +15,18 @@
  */
 package xyz.mcxross.ksui.protocol
 
+import kotlinx.coroutines.flow.Flow
 import xyz.mcxross.ksui.core.account.Account
 import xyz.mcxross.ksui.core.exception.E
 import xyz.mcxross.ksui.core.exception.SdkErrorDetail
 import xyz.mcxross.ksui.core.exception.SuiError
 import xyz.mcxross.ksui.core.model.AccountAddress
 import xyz.mcxross.ksui.core.model.ExecuteTransactionBlockResponseOptions
+import xyz.mcxross.ksui.core.model.GasConfig
 import xyz.mcxross.ksui.core.model.GasLessTransactionData
 import xyz.mcxross.ksui.core.model.Result
 import xyz.mcxross.ksui.core.model.TransactionBlockResponseOptions
+import xyz.mcxross.ksui.core.model.TransactionData
 import xyz.mcxross.ksui.core.model.TransactionExpiration
 import xyz.mcxross.ksui.core.model.TransactionMetaData
 import xyz.mcxross.ksui.core.ptb.ProgrammableTransaction
@@ -34,6 +37,7 @@ import xyz.mcxross.ksui.generated.GetTotalTransactionBlocksQuery
 import xyz.mcxross.ksui.generated.GetTransactionBlockQuery
 import xyz.mcxross.ksui.generated.PaginateTransactionBlockListsQuery
 import xyz.mcxross.ksui.generated.QueryTransactionBlocksQuery
+import xyz.mcxross.ksui.generated.SubscribeTransactionsSubscription
 import xyz.mcxross.ksui.model.TransactionBlockFilter
 
 /**
@@ -41,6 +45,14 @@ import xyz.mcxross.ksui.model.TransactionBlockFilter
  * network.
  */
 interface Transaction {
+  /**
+   * Streams matching finalized transactions. Save each processed edge cursor and pass it as [after]
+   * to resume. Collection opens a WebSocket connection; cancelling collection closes it.
+   */
+  fun subscribeTransactionBlocks(
+    filter: TransactionBlockFilter? = null,
+    after: String? = null,
+  ): Flow<Result<SubscribeTransactionsSubscription.Data?, SuiError>>
 
   /**
    * Creates a cryptographic signature for a given message using a signer's private key.
@@ -126,6 +138,34 @@ interface Transaction {
     gasBudget: ULong = 5_000_000UL,
     options: ExecuteTransactionBlockResponseOptions = ExecuteTransactionBlockResponseOptions(),
   ): Result<ExecuteTransactionBlockMutation.Data?, SuiError>
+
+  /**
+   * Signs and executes a transaction block, paying gas as [gas] describes.
+   *
+   * @param signer The [Account] to sign the transaction with.
+   * @param ptb The [ProgrammableTransaction] block to be executed.
+   * @param gas The [GasConfig] for the transaction. By default gas comes from the signer's address
+   *   balance, falling back to coin objects, with the budget estimated by simulation.
+   */
+  suspend fun signAndExecuteTransactionBlock(
+    signer: Account,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig,
+    options: ExecuteTransactionBlockResponseOptions = ExecuteTransactionBlockResponseOptions(),
+  ): Result<ExecuteTransactionBlockMutation.Data?, SuiError>
+
+  /**
+   * Builds the transaction data for a transaction block without signing it.
+   *
+   * @param sender The address that sends the transaction and pays for gas.
+   * @param ptb The [ProgrammableTransaction] block to build.
+   * @param gas The [GasConfig] for the transaction.
+   */
+  suspend fun buildTransactionBlock(
+    sender: AccountAddress,
+    ptb: ProgrammableTransaction,
+    gas: GasConfig = GasConfig(),
+  ): TransactionData
 
   suspend fun sponsoredTransaction(
     ptb: ProgrammableTransaction,

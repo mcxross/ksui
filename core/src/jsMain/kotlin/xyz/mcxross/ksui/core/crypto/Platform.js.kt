@@ -55,6 +55,9 @@ private external object Ed25519Module {
 private external object Bip39Module {
   fun generateMnemonic(wordlist: Array<String>, strength: Int = definedExternally): String
 
+  // Checks the checksum and wordlist membership; mnemonicToSeedSync checks neither.
+  fun validateMnemonic(mnemonic: String, wordlist: Array<String>): Boolean
+
   fun mnemonicToSeedSync(
     mnemonic: String,
     passphrase: String = definedExternally,
@@ -75,7 +78,8 @@ actual fun hash(hash: Hash, data: ByteArray): ByteArray =
     }
   }
 
-actual fun generateMnemonic(): String = Bip39Module.generateMnemonic(EnglishWordlistModule.wordlist, 128)
+actual fun generateMnemonic(): String =
+  Bip39Module.generateMnemonic(EnglishWordlistModule.wordlist, 128)
 
 actual fun generateSeed(mnemonic: List<String>): ByteArray =
   Bip39Module.mnemonicToSeedSync(mnemonic.joinToString(" "), "").toByteArray()
@@ -84,10 +88,9 @@ actual fun derivePublicKey(privateKey: PrivateKey, schema: SignatureScheme): Pub
   when (schema) {
     SignatureScheme.ED25519 ->
       Ed25519PublicKey(
-        Ed25519Module.ed25519
-          .getPublicKey(privateKey.data.toUint8Array())
-          .unsafeCast<Uint8Array>()
-          .toByteArray()
+        privateKey.data.useAsUint8ArrayThenWipe { key ->
+          Ed25519Module.ed25519.getPublicKey(key).unsafeCast<Uint8Array>().toByteArray()
+        },
       )
     else -> throw SignatureSchemeNotSupportedException()
   }
@@ -102,10 +105,12 @@ actual fun sign(message: ByteArray, privateKey: PrivateKey): Result<ByteArray, E
     when (privateKey) {
       is Ed25519PrivateKey ->
         Result.Ok(
-          Ed25519Module.ed25519
-            .sign(message.toUint8Array(), privateKey.data.toUint8Array())
-            .unsafeCast<Uint8Array>()
-            .toByteArray()
+          privateKey.data.useAsUint8ArrayThenWipe { key ->
+            Ed25519Module.ed25519
+              .sign(message.toUint8Array(), key)
+              .unsafeCast<Uint8Array>()
+              .toByteArray()
+          },
         )
       else -> throw SignatureSchemeNotSupportedException()
     }
@@ -120,10 +125,7 @@ actual fun derivePrivateKeyFromMnemonic(
 ): ByteArray =
   when (scheme) {
     SignatureScheme.ED25519 ->
-      deriveEd25519PrivateKey(
-        Bip39Module.mnemonicToSeedSync(mnemonic.joinToString(" "), "").toByteArray(),
-        DEFAULT_ED25519_DERIVATION_PATH,
-      )
+      deriveEd25519PrivateKey(validatedSeed(mnemonic.joinToString(" ")), path)
     else -> throw SignatureSchemeNotSupportedException()
   }
 
@@ -142,7 +144,7 @@ actual fun verifySignature(
               message.toUint8Array(),
               publicKey.data.toUint8Array(),
             )
-            .unsafeCast<Boolean>()
+            .unsafeCast<Boolean>(),
         )
       else -> throw SignatureSchemeNotSupportedException()
     }
@@ -150,12 +152,16 @@ actual fun verifySignature(
     Result.Err(e)
   }
 
+actual fun secureRandomBytes(size: Int): ByteArray {
+  require(size >= 0) { "Size must be non-negative" }
+  if (size == 0) return ByteArray(0)
+  val array = Uint8Array(size)
+  js("globalThis.crypto.getRandomValues")(array)
+  return array.toByteArray()
+}
+
 private fun mnemonicKeyPair(phrase: String): KeyPair {
-  val privateKey =
-    deriveEd25519PrivateKey(
-      Bip39Module.mnemonicToSeedSync(phrase, "").toByteArray(),
-      DEFAULT_ED25519_DERIVATION_PATH,
-    )
+  val privateKey = deriveEd25519PrivateKey(validatedSeed(phrase), DEFAULT_ED25519_DERIVATION_PATH)
   val publicKey =
     Ed25519Module.ed25519
       .getPublicKey(privateKey.toUint8Array())
@@ -164,7 +170,31 @@ private fun mnemonicKeyPair(phrase: String): KeyPair {
   return KeyPair(privateKey, publicKey)
 }
 
+/**
+ * fastkrypto (JVM, Android, Apple) rejects a bad checksum or unknown word, but @scure/bip39's
+ * mnemonicToSeedSync does not, so a typo would silently open a different wallet on JS only.
+ */
+private fun validatedSeed(phrase: String): ByteArray {
+  require(Bip39Module.validateMnemonic(phrase, EnglishWordlistModule.wordlist)) {
+    "Invalid mnemonic phrase or derivation path"
+  }
+  return Bip39Module.mnemonicToSeedSync(phrase, "").toByteArray()
+}
+
+private inline fun <T> ByteArray.useAsUint8ArrayThenWipe(block: (Uint8Array) -> T): T {
+  val array = toUint8Array()
+  try {
+    return block(array)
+  } finally {
+    array.asDynamic().fill(0)
+    fill(0)
+  }
+}
+
 private fun deriveEd25519PrivateKey(seed: ByteArray, path: String): ByteArray {
+  val parts = path.trim().split('/')
+  require(parts.size >= 2 && parts.first() == "m") { "Invalid Ed25519 derivation path: $path" }
+
   var digest =
     HmacModule.hmac(
         Sha2Module.sha512,
@@ -175,9 +205,15 @@ private fun deriveEd25519PrivateKey(seed: ByteArray, path: String): ByteArray {
   var key = digest.copyOfRange(0, 32)
   var chainCode = digest.copyOfRange(32, 64)
 
-  for (component in path.split('/').drop(1)) {
-    require(component.endsWith("'")) { "Ed25519 derivation requires hardened path components" }
-    val child = component.dropLast(1).toLong() + 0x80000000L
+  for (component in parts.drop(1)) {
+    require(component.endsWith("'") || component.endsWith("H")) {
+      "Ed25519 derivation requires hardened path components"
+    }
+    val rawIndex = component.dropLast(1).toLongOrNull()
+    require(rawIndex != null && rawIndex in 0..Int.MAX_VALUE.toLong()) {
+      "Invalid child index: $component"
+    }
+    val child = rawIndex + 0x80000000L
     val data = ByteArray(37)
     key.copyInto(data, destinationOffset = 1)
     data[33] = (child shr 24).toByte()
@@ -185,15 +221,24 @@ private fun deriveEd25519PrivateKey(seed: ByteArray, path: String): ByteArray {
     data[35] = (child shr 8).toByte()
     data[36] = child.toByte()
     digest =
-      HmacModule.hmac(Sha2Module.sha512, chainCode.toUint8Array(), data.toUint8Array()).toByteArray()
+      HmacModule.hmac(Sha2Module.sha512, chainCode.toUint8Array(), data.toUint8Array())
+        .toByteArray()
     key = digest.copyOfRange(0, 32)
     chainCode = digest.copyOfRange(32, 64)
   }
   return key
 }
 
-private fun ByteArray.toUint8Array(): Uint8Array =
-  Uint8Array(size).also { result -> result.set(toTypedArray()) }
+private fun ByteArray.toUint8Array(): Uint8Array {
+  val out = Uint8Array(size)
+  val dyn = out.asDynamic()
+  for (i in indices) {
+    dyn[i] = this[i].toInt() and 0xff
+  }
+  return out
+}
 
-private fun Uint8Array.toByteArray(): ByteArray =
-  ByteArray(length) { index -> asDynamic()[index].unsafeCast<Int>().toByte() }
+private fun Uint8Array.toByteArray(): ByteArray {
+  val dyn = asDynamic()
+  return ByteArray(length) { index -> dyn[index].unsafeCast<Int>().toByte() }
+}

@@ -82,7 +82,7 @@ class ExtendedPtbTest :
       val builder = ProgrammableTransactionBuilder()
 
       shouldThrow<IllegalArgumentException> { builder.generic(TypeTag.Vector(TypeTag.U8), "no") }
-      shouldThrow<NullPointerException> {
+      shouldThrow<IllegalArgumentException> {
         builder.generic(TypeTag.Vector(TypeTag.U8), listOf(1.toUByte(), null))
       }
       shouldThrow<ClassCastException> { builder.generic(TypeTag.U64, "wrong") }

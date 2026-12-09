@@ -75,8 +75,24 @@ sealed class CallArg {
 
   @Serializable data class Object(val arg: ObjectArg) : CallArg()
 
+  @Serializable data class FundsWithdrawal(val arg: FundsWithdrawalArg) : CallArg()
+
   // need to fetch before serializing
   data class ObjectStr(val id: String) : CallArg()
+}
+
+/** A reservation against an address balance. Each reservation is a distinct PTB input. */
+@Serializable(with = xyz.mcxross.ksui.core.serializer.FundsWithdrawalArgSerializer::class)
+data class FundsWithdrawalArg(
+  val amount: ULong,
+  val coinType: TypeTag,
+  val source: FundsWithdrawalSource = FundsWithdrawalSource.Sender,
+)
+
+/** Account that supplies the reserved funds. Sponsor refers to the gas owner. */
+enum class FundsWithdrawalSource {
+  Sender,
+  Sponsor,
 }
 
 @Serializable(with = ObjectArgSerializer::class)
@@ -155,6 +171,16 @@ object TransactionDataComposer {
         GasData(payment = gapPayment, owner = sponsor, price = gasPrice, budget = gasBudget),
       expiration = TransactionExpiration.None,
     )
+
+  /**
+   * Composes [pt] with gas resolved from [environment]; unset [gas] fields come from the network.
+   */
+  suspend fun programmable(
+    sender: AccountAddress,
+    pt: ProgrammableTransaction,
+    gas: GasConfig,
+    environment: GasEnvironment,
+  ): TransactionData = composeWithGas(sender, pt, gas, environment)
 }
 
 @Serializable(with = TransactionDataSerializer::class)
@@ -221,7 +247,31 @@ sealed class TransactionExpiration {
 
   @Serializable
   data class Epoch(val epoch: xyz.mcxross.ksui.core.model.Epoch) : TransactionExpiration()
+
+  /** Replay protection for transactions that pay gas from an address balance. */
+  @Serializable
+  data class ValidDuring(
+    val minEpoch: ULong?,
+    val maxEpoch: ULong?,
+    val minTimestamp: ULong?,
+    val maxTimestamp: ULong?,
+    val chain: Digest,
+    val nonce: UInt,
+  ) : TransactionExpiration()
+
+  @Serializable
+  data class Validity(
+    val minEpoch: ULong?,
+    val maxEpoch: ULong?,
+    val minTimestamp: ULong?,
+    val maxTimestamp: ULong?,
+    val chain: Digest,
+    val nonce: UInt,
+    val allowedProposers: AllowedProposers?,
+  ) : TransactionExpiration()
 }
+
+@Serializable data class AllowedProposers(val epoch: ULong, val proposers: List<UInt>)
 
 @Serializable
 data class SenderSignedData(val senderSignedTransactions: List<SenderSignedTransaction>)
@@ -237,8 +287,8 @@ typealias Txn = Envelope<SenderSignedData>
 fun TransactionData.toTransaction(txSignatures: List<String>): Txn =
   Envelope(
     SenderSignedData(
-      listOf(SenderSignedTransaction(IntentMessage(Intent.suiTransaction(), this), txSignatures))
-    )
+      listOf(SenderSignedTransaction(IntentMessage(Intent.suiTransaction(), this), txSignatures)),
+    ),
   )
 
 infix fun TransactionData.with(txSignatures: List<String>): Txn = toTransaction(txSignatures)
@@ -261,7 +311,7 @@ suspend fun TransactionData.sign(signer: Account): Result<String, Exception> {
         }
       Result.Ok(Base64.encode(serializedSignature))
     }
-    is Result.Err -> Result.Err(Exception(sig.error.toString()))
+    is Result.Err -> Result.Err(sig.error)
   }
 }
 
@@ -293,43 +343,75 @@ data class GasLessTransactionData(
   }
 }
 
-/** Limits the gas fields a sponsor may add without changing the user's transaction intent. */
 data class SponsoredTransactionPolicy(
   val maxGasBudget: ULong,
   val maxGasPrice: ULong,
   val expectedSponsor: AccountAddress? = null,
+  val expectedChain: Digest? = null,
+  val maxExpirationEpochs: ULong? = null,
 ) {
+  constructor(
+    maxGasBudget: ULong,
+    maxGasPrice: ULong,
+    expectedSponsor: AccountAddress? = null,
+  ) : this(maxGasBudget, maxGasPrice, expectedSponsor, null, null)
+
   init {
     require(maxGasBudget > 0UL) { "Maximum gas budget must be positive" }
     require(maxGasPrice > 0UL) { "Maximum gas price must be positive" }
   }
 }
 
-/**
- * Validates an untrusted gas-station response before the sender signs it.
- *
- * The sponsor may add only bounded gas data. The sender, transaction kind (including every PTB
- * input and command), and expiration must remain byte-for-byte identical to the original request.
- */
 fun GasLessTransactionData.validateSponsoredTransaction(
   transaction: TransactionData,
   policy: SponsoredTransactionPolicy,
 ): TransactionData.V1 {
-  val sponsored = transaction as? TransactionData.V1
-    ?: throw IllegalArgumentException("Gas station returned an unsupported transaction version")
+  val sponsored =
+    transaction as? TransactionData.V1
+      ?: throw IllegalArgumentException("Gas station returned an unsupported transaction version")
+
+  val gas = sponsored.gasData
+  val replayProtected =
+    sponsored.expiration is TransactionExpiration.ValidDuring ||
+      sponsored.expiration is TransactionExpiration.Validity
+  val sponsorAddedExpiration =
+    gas.payment.isEmpty() && expiration == TransactionExpiration.None && replayProtected
 
   val returnedIntent =
     GasLessTransactionData(
       kind = sponsored.kind,
       sender = sponsored.sender,
-      expiration = sponsored.expiration,
+      expiration = if (sponsorAddedExpiration) expiration else sponsored.expiration,
     )
   require(bcsEncode(this).contentEquals(bcsEncode(returnedIntent))) {
     "Gas station changed the requested transaction intent"
   }
 
-  val gas = sponsored.gasData
-  require(gas.payment.isNotEmpty()) { "Gas station returned no sponsor payment objects" }
+  when (val exp = sponsored.expiration) {
+    is TransactionExpiration.ValidDuring ->
+      validateReplayExpiration(
+        minEpoch = exp.minEpoch,
+        maxEpoch = exp.maxEpoch,
+        minTimestamp = exp.minTimestamp,
+        maxTimestamp = exp.maxTimestamp,
+        chain = exp.chain,
+        policy = policy,
+      )
+    is TransactionExpiration.Validity ->
+      validateReplayExpiration(
+        minEpoch = exp.minEpoch,
+        maxEpoch = exp.maxEpoch,
+        minTimestamp = exp.minTimestamp,
+        maxTimestamp = exp.maxTimestamp,
+        chain = exp.chain,
+        policy = policy,
+      )
+    else -> {}
+  }
+
+  require(gas.payment.isNotEmpty() || replayProtected) {
+    "Gas station returned no sponsor payment"
+  }
   require(gas.owner != sender) { "Sponsored transaction gas must not be owned by the sender" }
   policy.expectedSponsor?.let { expected ->
     require(gas.owner == expected) { "Gas station returned an unexpected sponsor" }
@@ -342,4 +424,30 @@ fun GasLessTransactionData.validateSponsoredTransaction(
   }
 
   return sponsored
+}
+
+private fun validateReplayExpiration(
+  minEpoch: ULong?,
+  maxEpoch: ULong?,
+  minTimestamp: ULong?,
+  maxTimestamp: ULong?,
+  chain: Digest,
+  policy: SponsoredTransactionPolicy,
+) {
+  if (minEpoch != null && maxEpoch != null) {
+    require(minEpoch <= maxEpoch) { "Sponsored transaction minEpoch exceeds maxEpoch" }
+  }
+  if (minTimestamp != null && maxTimestamp != null) {
+    require(minTimestamp <= maxTimestamp) {
+      "Sponsored transaction minTimestamp exceeds maxTimestamp"
+    }
+  }
+  policy.expectedChain?.let { expected ->
+    require(chain == expected) { "Gas station returned an unexpected chain digest" }
+  }
+  policy.maxExpirationEpochs?.let { maxSpan ->
+    require(minEpoch != null && maxEpoch != null && maxEpoch - minEpoch <= maxSpan) {
+      "Sponsored transaction expiration epoch window exceeds policy"
+    }
+  }
 }

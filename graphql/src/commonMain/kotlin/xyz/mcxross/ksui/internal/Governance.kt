@@ -28,20 +28,21 @@ internal suspend fun getCommitteeInfo(
   epochId: Long?,
   after: String?,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetCommitteeInfoQuery.Data?, SuiError> =
-  handleQuery {
-      runtime.client(config)
-        .query(
-          GetCommitteeInfoQuery(
-            Optional.presentIfNotNull(epochId),
-            Optional.presentIfNotNull(after),
-          )
-        )
-    }
-    .toResult()
+): Result<GetCommitteeInfoQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config)
+    .query(
+      GetCommitteeInfoQuery(
+        Optional.presentIfNotNull(epochId),
+        Optional.presentIfNotNull(after),
+      ),
+    )
+}
+  .toResult()
 
 internal suspend fun getValidatorsApy(
   config: SuiConfig,
   runtime: GraphqlRuntime = GraphqlRuntime.Default,
-): Result<GetValidatorsApyQuery.Data?, SuiError> =
-  handleQuery { runtime.client(config).query(GetValidatorsApyQuery()) }.toResult()
+): Result<GetValidatorsApyQuery.Data?, SuiError> = handleQuery {
+  runtime.client(config).query(GetValidatorsApyQuery())
+}
+  .toResult()

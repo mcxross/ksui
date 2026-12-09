@@ -10,7 +10,7 @@ import xyz.mcxross.ksui.core.model.Result
 
 interface Signature {
   suspend fun verifySignature(
-    request: VerifySignatureRequest
+    request: VerifySignatureRequest,
   ): Result<VerifySignatureResponse, SuiError>
 
   suspend fun verifySignature(
