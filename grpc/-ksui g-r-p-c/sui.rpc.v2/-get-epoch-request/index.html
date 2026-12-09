@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -125,7 +125,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="epoch.html">epoch</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The requested epoch. If no epoch is provided the current epoch will be returned.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="epoch.html">epoch</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The requested epoch. If unset, the current epoch: on fullnodes the epoch of their live state, and on kv-rpc the epoch of the highest checkpoint it has indexed. Apart from a fullnode's live epoch, which it answers even before its RPC index records it, an epoch the server has not reached or has not indexed fails with <code class="lang-kotlin">NOT_FOUND</code>. Servers without RPC indexes fail a request for a past epoch with <code class="lang-kotlin">UNIMPLEMENTED</code> and reason <code class="lang-kotlin">NOT_SERVED_HERE</code>.</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -155,7 +155,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="read-mask.html">readMask</a><span class="token operator">: </span><span data-unresolved-link="com.google.protobuf.kotlin/FieldMask///PointingToDeclaration/">FieldMask</span></div><div class="brief "><p class="paragraph">Mask specifying which fields to read. If no mask is specified, defaults to <code class="lang-kotlin">epoch</code>.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="read-mask.html">readMask</a><span class="token operator">: </span><span data-unresolved-link="com.google.protobuf.kotlin/FieldMask///PointingToDeclaration/">FieldMask</span></div><div class="brief "><p class="paragraph">Mask specifying which fields to read. If no mask is specified, defaults to <code class="lang-kotlin">epoch</code>, <code class="lang-kotlin">first_checkpoint</code>, <code class="lang-kotlin">last_checkpoint</code>, <code class="lang-kotlin">start</code>, <code class="lang-kotlin">end</code>, <code class="lang-kotlin">reference_gas_price</code> and <code class="lang-kotlin">protocol_config.protocol_version</code>.</p></div></div></div>
                 </div>
               </div>
             </div>

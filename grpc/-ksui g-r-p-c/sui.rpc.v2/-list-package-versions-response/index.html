@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -115,7 +115,22 @@
     <div class="tabs-section-body">
       <div data-togglable="PROPERTY">
         <h2 class="">Properties</h2>
-        <div class="table"><a data-name="-1073936492%2FProperties%2F1820378888" anchor-label="nextPageToken" id="-1073936492%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+        <div class="table"><a data-name="4634544%2FProperties%2F1820378888" anchor-label="end" id="4634544%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="end.html"><span><span>end</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="4634544%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="end.html">end</a><span class="token operator">: </span><a href="../-query-end/index.html">QueryEnd</a></div><div class="brief "><p class="paragraph">Set on every response in cursor paging (see <code class="lang-kotlin">ListPackageVersionsRequest.options</code>), and never otherwise. A full page ends with <code class="lang-kotlin">QUERY_END_REASON_ITEM_LIMIT</code>; a shorter one, the last, with:</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1073936492%2FProperties%2F1820378888" anchor-label="nextPageToken" id="-1073936492%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
           <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -125,7 +140,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="next-page-token.html">nextPageToken</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">A token, which can be sent as <code class="lang-kotlin">page_token</code> to retrieve the next page. If this field is omitted, there are no subsequent pages.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="next-page-token.html">nextPageToken</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">A token, which can be sent as <code class="lang-kotlin">page_token</code> to retrieve the next page. If this field is omitted, there are no subsequent pages. Never set in cursor paging (see <code class="lang-kotlin">ListPackageVersionsRequest.options</code>).</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -155,7 +170,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="versions.html">versions</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-package-version/index.html">PackageVersion</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">List of all package versions, ordered by version.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="versions.html">versions</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-package-version/index.html">PackageVersion</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">The listed versions in this listing's order (see <code class="lang-kotlin">ListPackageVersionsRequest.options</code>), or in reverse when <code class="lang-kotlin">options.ordering</code> is <code class="lang-kotlin">ORDERING_DESCENDING</code>.</p></div></div></div>
                 </div>
               </div>
             </div>

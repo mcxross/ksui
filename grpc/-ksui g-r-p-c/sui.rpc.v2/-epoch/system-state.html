@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -109,7 +109,7 @@
   <div class="cover ">
     <h1 class="cover"><span>system</span><wbr></wbr><span><span>State</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="system-state.html">systemState</a><span class="token operator">: </span><a href="../-system-state/index.html">SystemState</a></div><p class="paragraph">Snapshot of Sui's SystemState (<code class="lang-kotlin">0x3::sui_system::SystemState</code>) at the beginning of the epoch, for past epochs, or the current state for the current epoch.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="system-state.html">systemState</a><span class="token operator">: </span><a href="../-system-state/index.html">SystemState</a></div><p class="paragraph">Snapshot of Sui's SystemState (<code class="lang-kotlin">0x3::sui_system::SystemState</code>) at the beginning of the epoch, except for the current epoch (see <code class="lang-kotlin">GetEpochRequest.epoch</code>). For the current epoch, fullnodes return their live state; kv-rpc returns the state at the highest checkpoint it has indexed, or at the checkpoint before it when that is the epoch's last checkpoint, even though <code class="lang-kotlin">last_checkpoint</code> is then set. kv-rpc instances that are not set up for reads at a checkpoint fail with <code class="lang-kotlin">UNIMPLEMENTED</code> and reason <code class="lang-kotlin">NOT_SERVED_HERE</code> when <code class="lang-kotlin">read_mask</code> selects it for the current epoch.</p><p class="paragraph">The state at an epoch's start, including the running epoch's, can be read with <code class="lang-kotlin">GetObject</code> of <code class="lang-kotlin">0x5</code> at <code class="lang-kotlin">at_checkpoint</code> = <code class="lang-kotlin">first_checkpoint</code> - 1 (checkpoint 0 for epoch 0), and then its inner dynamic field at the same checkpoint.</p></div></div>
 </div>
     <div class="footer">
         <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>

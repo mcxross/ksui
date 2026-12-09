@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -109,7 +109,7 @@
   <div class="cover ">
     <h1 class="cover"><span>do</span><wbr></wbr><span>Gas</span><wbr></wbr><span><span>Selection</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="do-gas-selection.html">doGasSelection</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><p class="paragraph">Perform gas selection based on a budget estimation and include the selected gas payment and budget in the response.</p><p class="paragraph">This option will be ignored if <code class="lang-kotlin">checks</code> is <code class="lang-kotlin">DISABLED</code>.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="do-gas-selection.html">doGasSelection</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator">?</span></div><p class="paragraph">Perform gas selection based on a budget estimation and include the selected gas payment and budget in the response. If selection fails because the gas owner lacks enough SUI to cover the budget, the returned error carries a <code class="lang-kotlin">google.rpc.ErrorInfo</code> with reason <code class="lang-kotlin">INSUFFICIENT_GAS_BALANCE</code>, or <code class="lang-kotlin">TRANSACTION_EXECUTION_FAILED</code> if the transaction also fails while estimating the budget (see <code class="lang-kotlin">ErrorReason</code>).</p><p class="paragraph">This option will be ignored if <code class="lang-kotlin">checks</code> is <code class="lang-kotlin">DISABLED</code>.</p></div></div>
 </div>
     <div class="footer">
         <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>

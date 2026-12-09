@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -130,6 +130,21 @@
               </div>
             </div>
           </div>
+<a data-name="811134948%2FProperties%2F1820378888" anchor-label="endTransactionIndex" id="811134948%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="end-transaction-index.html"><span>end</span><wbr></wbr><span>Transaction</span><wbr></wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="811134948%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="end-transaction-index.html">endTransactionIndex</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Transaction position within the last checkpoint of the range, <code class="lang-kotlin">end_checkpoint - 1</code>, at which the query ends (exclusive): within that checkpoint, only transactions whose <code class="lang-kotlin">ExecutedTransaction.transaction_index</code> is below this value are returned, so 0 returns none of it. Unset ends after the whole checkpoint. An index at or past the checkpoint's transaction count ends after the whole checkpoint. Requires <code class="lang-kotlin">end_checkpoint</code>. A query that stops at this position ends with <code class="lang-kotlin">QUERY_END_REASON_CHECKPOINT_BOUND</code>. When this position leaves transactions of that checkpoint out, an ascending query does not report it as covered in <code class="lang-kotlin">Watermark.checkpoint</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
 <a data-name="2106578607%2FProperties%2F1820378888" anchor-label="filter" id="2106578607%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
           <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
             <div class="main-subrow keyValue ">
@@ -201,6 +216,21 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="start-checkpoint.html">startCheckpoint</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Start of the checkpoint range to query (inclusive). Defaults to genesis.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="890452669%2FProperties%2F1820378888" anchor-label="startTransactionIndex" id="890452669%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-transaction-index.html"><span>start</span><wbr></wbr><span>Transaction</span><wbr></wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="890452669%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="start-transaction-index.html">startTransactionIndex</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Transaction position within <code class="lang-kotlin">start_checkpoint</code> at which the query starts (inclusive): within <code class="lang-kotlin">start_checkpoint</code>, only transactions whose <code class="lang-kotlin">ExecutedTransaction.transaction_index</code> is at least this value are returned. Unset starts at the beginning of <code class="lang-kotlin">start_checkpoint</code>. An index at or past the checkpoint's transaction count starts at the next checkpoint. Requires <code class="lang-kotlin">start_checkpoint</code>. When this position leaves transactions of <code class="lang-kotlin">start_checkpoint</code> out, a descending query does not report that checkpoint as covered in <code class="lang-kotlin">Watermark.checkpoint</code>.</p></div></div></div>
                 </div>
               </div>
             </div>

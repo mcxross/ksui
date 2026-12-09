@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -109,7 +109,7 @@
   <div class="cover ">
     <h1 class="cover"><span><span>version</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="version.html">version</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><p class="paragraph">Request a specific version of the object. If no version is specified, and the object is live, then the latest version of the object is returned.</p></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="version.html">version</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><p class="paragraph">Optional. Request a specific version of the object.</p><p class="paragraph">Mutually exclusive with <code class="lang-kotlin">max_version</code>; servers reject a request that sets both with <code class="lang-kotlin">INVALID_ARGUMENT</code>. If none of <code class="lang-kotlin">version</code>, <code class="lang-kotlin">max_version</code> and <code class="lang-kotlin">at_checkpoint</code> is set and the object is live, the latest version of the object is returned.</p><p class="paragraph">Servers that prune object history fail with <code class="lang-kotlin">OUT_OF_RANGE</code> and reason <code class="lang-kotlin">BELOW_EARLIEST_AVAILABLE</code> for a version they no longer hold. A version above the object's latest version is <code class="lang-kotlin">NOT_FOUND</code>.</p><p class="paragraph">Without <code class="lang-kotlin">at_checkpoint</code>, servers that keep only each object's latest version answer requests for that version, even if the object was deleted or wrapped at it (<code class="lang-kotlin">NOT_FOUND</code>, as described on <code class="lang-kotlin">GetObjectRequest</code>), and fail with <code class="lang-kotlin">OUT_OF_RANGE</code> and reason <code class="lang-kotlin">VERSION_NOT_RETAINED</code> for any older version. An object they have no entry for at all is <code class="lang-kotlin">NOT_FOUND</code>.</p></div></div>
 </div>
     <div class="footer">
         <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>

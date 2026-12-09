@@ -25,11 +25,13 @@ $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion///PointingToDecl
 $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/create/#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/create.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/import/#kotlin.ByteArray#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/import.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/import/#kotlin.String#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/import.html
+$dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/import/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/import.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/import/#kotlin.collections.List[kotlin.String]#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/import.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account.Companion/import/#xyz.mcxross.ksui.core.crypto.PrivateKey/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-companion/import.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/index.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account/Account/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account/address/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/address.html
+$dokka.location:xyz.mcxross.ksui.core.account/Account/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/close.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/scheme.html
 $dokka.location:xyz.mcxross.ksui.core.account/Account/sign/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-account/sign.html
@@ -40,6 +42,7 @@ $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account///PointingToDeclara
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/Ed25519Account/#xyz.mcxross.ksui.core.crypto.Ed25519PrivateKey#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/-ed25519-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/Ed25519Account/#xyz.mcxross.ksui.core.crypto.Ed25519PrivateKey/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/-ed25519-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/address/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/address.html
+$dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/close.html
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/mnemonic/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/mnemonic.html
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.account/Ed25519Account/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-ed25519-account/scheme.html
@@ -62,6 +65,7 @@ $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account///PointingToDecla
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/Secp256k1Account/#xyz.mcxross.ksui.core.crypto.Secp256k1PrivateKey#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/-secp256k1-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/Secp256k1Account/#xyz.mcxross.ksui.core.crypto.Secp256k1PrivateKey/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/-secp256k1-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/address/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/address.html
+$dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/close.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/mnemonic/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/mnemonic.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256k1Account/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256k1-account/scheme.html
@@ -75,6 +79,7 @@ $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account///PointingToDecla
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/Secp256r1Account/#xyz.mcxross.ksui.core.crypto.Secp256r1PrivateKey#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/-secp256r1-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/Secp256r1Account/#xyz.mcxross.ksui.core.crypto.Secp256r1PrivateKey/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/-secp256r1-account.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/address/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/address.html
+$dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/close.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/mnemonic/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/mnemonic.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.account/Secp256r1Account/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.account/-secp256r1-account/scheme.html
@@ -118,6 +123,7 @@ $dokka.location:xyz.mcxross.ksui.core.crypto//hash/#xyz.mcxross.ksui.core.crypto
 $dokka.location:xyz.mcxross.ksui.core.crypto//importFromMnemonic/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/import-from-mnemonic.html
 $dokka.location:xyz.mcxross.ksui.core.crypto//importFromMnemonic/#kotlin.collections.List[kotlin.String]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/import-from-mnemonic.html
 $dokka.location:xyz.mcxross.ksui.core.crypto//normalizeSignature/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/normalize-signature.html
+$dokka.location:xyz.mcxross.ksui.core.crypto//secureRandomBytes/#kotlin.Int/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/secure-random-bytes.html
 $dokka.location:xyz.mcxross.ksui.core.crypto//sign/#kotlin.ByteArray#[Error type: Unresolved type for PrivateKey]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/sign.html
 $dokka.location:xyz.mcxross.ksui.core.crypto//sign/#kotlin.ByteArray#xyz.mcxross.ksui.core.crypto.PrivateKey/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/sign.html
 $dokka.location:xyz.mcxross.ksui.core.crypto//verifySignature/#[Error type: Unresolved type for PublicKey]#kotlin.ByteArray#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/verify-signature.html
@@ -131,10 +137,12 @@ $dokka.location:xyz.mcxross.ksui.core.crypto/ED25519KeyDerive/chaincode/#/Pointi
 $dokka.location:xyz.mcxross.ksui.core.crypto/ED25519KeyDerive/derive/#kotlin.Int/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-e-d25519-key-derive/derive.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/ED25519KeyDerive/deriveFromPath/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-e-d25519-key-derive/derive-from-path.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/ED25519KeyDerive/key/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-e-d25519-key-derive/key.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/Ed25519PrivateKey/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/-ed25519-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/Ed25519PrivateKey/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/-ed25519-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/Ed25519PrivateKey/#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/-ed25519-private-key.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/close.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/data.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Ed25519PrivateKey/sign/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-ed25519-private-key/sign.html
@@ -170,8 +178,10 @@ $dokka.location:xyz.mcxross.ksui.core.crypto/PasskeyPublicKey/scheme/#/PointingT
 $dokka.location:xyz.mcxross.ksui.core.crypto/PasskeyPublicKey/verify/#kotlin.ByteArray#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-passkey-public-key/verify.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PasskeyPublicKey/verifySuiProofOfKey/#kotlin.ByteArray#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-passkey-public-key/verify-sui-proof-of-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/-companion/index.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey.Companion/fromEncoded/#kotlin.String#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/-companion/from-encoded.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey.Companion/fromEncoded/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/-companion/from-encoded.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/index.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/close.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/data.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey/export/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/export.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PrivateKey/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-private-key/public-key.html
@@ -180,10 +190,12 @@ $dokka.location:xyz.mcxross.ksui.core.crypto/PublicKey///PointingToDeclaration/
 $dokka.location:xyz.mcxross.ksui.core.crypto/PublicKey/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-public-key/data.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PublicKey/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-public-key/scheme.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/PublicKey/verify/#kotlin.ByteArray#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-public-key/verify.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/Secp256k1PrivateKey/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/-secp256k1-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/Secp256k1PrivateKey/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/-secp256k1-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/Secp256k1PrivateKey/#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/-secp256k1-private-key.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/close.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/data.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PrivateKey/sign/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-private-key/sign.html
@@ -195,10 +207,12 @@ $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PublicKey/hashCode/#/Point
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PublicKey/scheme/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-public-key/scheme.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PublicKey/toString/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-public-key/to-string.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256k1PublicKey/verify/#kotlin.ByteArray#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256k1-public-key/verify.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/Secp256r1PrivateKey/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/-secp256r1-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/Secp256r1PrivateKey/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/-secp256r1-private-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/Secp256r1PrivateKey/#xyz.mcxross.ksui.core.crypto.SignatureScheme/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/-secp256r1-private-key.html
+$dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/close.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/data.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/publicKey/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/public-key.html
 $dokka.location:xyz.mcxross.ksui.core.crypto/Secp256r1PrivateKey/sign/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/sign.html
@@ -259,6 +273,7 @@ $dokka.location:xyz.mcxross.ksui.core.extension/IdParts/packageId/#/PointingToDe
 $dokka.location:xyz.mcxross.ksui.core.model////PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/index.html
 $dokka.location:xyz.mcxross.ksui.core.model//content/xyz.mcxross.ksui.core.model.Envelope[xyz.mcxross.ksui.core.model.SenderSignedData]#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/content.html
 $dokka.location:xyz.mcxross.ksui.core.model//data/xyz.mcxross.ksui.core.model.Envelope[xyz.mcxross.ksui.core.model.SenderSignedData]#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/data.html
+$dokka.location:xyz.mcxross.ksui.core.model//selectTopGasCoins/#kotlin.collections.MutableList[xyz.mcxross.ksui.core.model.CoinObject]#kotlin.collections.Iterable[xyz.mcxross.ksui.core.model.CoinObject]#kotlin.Int/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/select-top-gas-coins.html
 $dokka.location:xyz.mcxross.ksui.core.model//sign/xyz.mcxross.ksui.core.model.TransactionData#xyz.mcxross.ksui.core.account.Account/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/sign.html
 $dokka.location:xyz.mcxross.ksui.core.model//signatures/xyz.mcxross.ksui.core.model.Envelope[xyz.mcxross.ksui.core.model.SenderSignedData]#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/signatures.html
 $dokka.location:xyz.mcxross.ksui.core.model//toTransaction/xyz.mcxross.ksui.core.model.TransactionData#kotlin.collections.List[kotlin.String]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/to-transaction.html
@@ -278,6 +293,10 @@ $dokka.location:xyz.mcxross.ksui.core.model/AccountAddress/data/#/PointingToDecl
 $dokka.location:xyz.mcxross.ksui.core.model/AccountAddress/equals/#kotlin.Any?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-account-address/equals.html
 $dokka.location:xyz.mcxross.ksui.core.model/AccountAddress/hashCode/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-account-address/hash-code.html
 $dokka.location:xyz.mcxross.ksui.core.model/AccountAddress/toString/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-account-address/to-string.html
+$dokka.location:xyz.mcxross.ksui.core.model/AllowedProposers///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-allowed-proposers/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/AllowedProposers/AllowedProposers/#[Error type: Unresolved type for ULong]#kotlin.collections.List[[Error type: Unresolved type for UInt]]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-allowed-proposers/-allowed-proposers.html
+$dokka.location:xyz.mcxross.ksui.core.model/AllowedProposers/epoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-allowed-proposers/epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/AllowedProposers/proposers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-allowed-proposers/proposers.html
 $dokka.location:xyz.mcxross.ksui.core.model/AppId.NARWAL///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-app-id/-n-a-r-w-a-l/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/AppId.SUI///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-app-id/-s-u-i/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/AppId///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-app-id/index.html
@@ -295,6 +314,9 @@ $dokka.location:xyz.mcxross.ksui.core.model/AuthenticationResponse/id/#/Pointing
 $dokka.location:xyz.mcxross.ksui.core.model/AuthenticationResponse/rawId/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-authentication-response/raw-id.html
 $dokka.location:xyz.mcxross.ksui.core.model/AuthenticationResponse/response/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-authentication-response/response.html
 $dokka.location:xyz.mcxross.ksui.core.model/AuthenticationResponse/type/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-authentication-response/type.html
+$dokka.location:xyz.mcxross.ksui.core.model/CallArg.FundsWithdrawal///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-funds-withdrawal/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/CallArg.FundsWithdrawal/FundsWithdrawal/#xyz.mcxross.ksui.core.model.FundsWithdrawalArg/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-funds-withdrawal/-funds-withdrawal.html
+$dokka.location:xyz.mcxross.ksui.core.model/CallArg.FundsWithdrawal/arg/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-funds-withdrawal/arg.html
 $dokka.location:xyz.mcxross.ksui.core.model/CallArg.Object///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-object/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/CallArg.Object/Object/#xyz.mcxross.ksui.core.model.ObjectArg/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-object/-object.html
 $dokka.location:xyz.mcxross.ksui.core.model/CallArg.Object/arg/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-call-arg/-object/arg.html
@@ -315,6 +337,10 @@ $dokka.location:xyz.mcxross.ksui.core.model/CheckpointId/toGenerated/#/PointingT
 $dokka.location:xyz.mcxross.ksui.core.model/ClientHeadersType///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-client-headers-type/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/ClientHeadersType/ClientHeadersType/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-client-headers-type/-client-headers-type.html
 $dokka.location:xyz.mcxross.ksui.core.model/ClientHeadersType/headers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-client-headers-type/headers.html
+$dokka.location:xyz.mcxross.ksui.core.model/CoinObject///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-coin-object/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/CoinObject/CoinObject/#xyz.mcxross.ksui.core.model.ObjectReference#[Error type: Unresolved type for ULong]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-coin-object/-coin-object.html
+$dokka.location:xyz.mcxross.ksui.core.model/CoinObject/balance/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-coin-object/balance.html
+$dokka.location:xyz.mcxross.ksui.core.model/CoinObject/reference/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-coin-object/reference.html
 $dokka.location:xyz.mcxross.ksui.core.model/Data///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-data/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/Data/Data/#kotlin.String#xyz.mcxross.ksui.core.model.DataTransaction#kotlin.String#xyz.mcxross.ksui.core.model.GasData/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-data/-data.html
 $dokka.location:xyz.mcxross.ksui.core.model/Data/gasData/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-data/gas-data.html
@@ -391,11 +417,12 @@ $dokka.location:xyz.mcxross.ksui.core.model/FaucetConfig///PointingToDeclaration
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetConfig/FaucetConfig/#kotlin.collections.Map[kotlin.String,kotlin.Any]?#kotlin.String?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-config/-faucet-config.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetConfig/authToken/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-config/auth-token.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetConfig/headers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-config/headers.html
+$dokka.location:xyz.mcxross.ksui.core.model/FaucetConfig/toString/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-config/to-string.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetRequest///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-request/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetRequest/FaucetRequest/#xyz.mcxross.ksui.core.model.FixedAmountRequest/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-request/-faucet-request.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetRequest/fixedAmountRequest/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-request/fixed-amount-request.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetResponse///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-response/index.html
-$dokka.location:xyz.mcxross.ksui.core.model/FaucetResponse/FaucetResponse/#kotlin.collections.List[xyz.mcxross.ksui.core.model.TransferredGasObject]#kotlin.String?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-response/-faucet-response.html
+$dokka.location:xyz.mcxross.ksui.core.model/FaucetResponse/FaucetResponse/#kotlin.collections.List[xyz.mcxross.ksui.core.model.TransferredGasObject]?#kotlin.String?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-response/-faucet-response.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetResponse/error/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-response/error.html
 $dokka.location:xyz.mcxross.ksui.core.model/FaucetResponse/transferredGasObjects/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-faucet-response/transferred-gas-objects.html
 $dokka.location:xyz.mcxross.ksui.core.model/FixedAmountRequest///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-fixed-amount-request/index.html
@@ -404,12 +431,53 @@ $dokka.location:xyz.mcxross.ksui.core.model/FixedAmountRequest/recipient/#/Point
 $dokka.location:xyz.mcxross.ksui.core.model/FullNodeConfig///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-full-node-config/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/FullNodeConfig/FullNodeConfig/#kotlin.collections.Map[kotlin.String,kotlin.Any]?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-full-node-config/-full-node-config.html
 $dokka.location:xyz.mcxross.ksui.core.model/FullNodeConfig/headers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-full-node-config/headers.html
+$dokka.location:xyz.mcxross.ksui.core.model/FullNodeConfig/toString/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-full-node-config/to-string.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource.AddressBalance///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-funding-source/-address-balance/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource.Auto///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-funding-source/-auto/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource.CoinObjects///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-funding-source/-coin-objects/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funding-source/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource/valueOf/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funding-source/value-of.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundingSource/values/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funding-source/values.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalArg///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-arg/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalArg/FundsWithdrawalArg/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-arg/-funds-withdrawal-arg.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalArg/amount/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-arg/amount.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalArg/coinType/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-arg/coin-type.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalArg/source/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-arg/source.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalSource.Sender///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-source/-sender/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalSource.Sponsor///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-source/-sponsor/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalSource///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-source/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalSource/valueOf/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-source/value-of.html
+$dokka.location:xyz.mcxross.ksui.core.model/FundsWithdrawalSource/values/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-funds-withdrawal-source/values.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/GasConfig/#xyz.mcxross.ksui.core.model.FundingSource#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]?#[Error type: Unresolved type for ULong]?#kotlin.Boolean/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/-gas-config.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/GasConfig/#xyz.mcxross.ksui.core.model.FundingSource#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/-gas-config.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/budget/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/budget.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/maxGasCoinSpend/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/max-gas-coin-spend.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/payment/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/payment.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/price/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/price.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/smashCoins/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/smash-coins.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasConfig/source/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-config/source.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext/GasContext/#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.Digest#xyz.mcxross.ksui.core.model.Holdings/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/-gas-context.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext/chain/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/chain.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext/epoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext/holdings/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/holdings.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasContext/referenceGasPrice/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-context/reference-gas-price.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasCostSummary///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-cost-summary/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasCostSummary/GasCostSummary/#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-cost-summary/-gas-cost-summary.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasCostSummary/computationCost/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-cost-summary/computation-cost.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasCostSummary/storageCost/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-cost-summary/storage-cost.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasCostSummary/storageRebate/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-cost-summary/storage-rebate.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData/GasData/#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]#xyz.mcxross.ksui.core.model.AccountAddress#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/-gas-data.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData/budget/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/budget.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData/owner/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/owner.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData/payment/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/payment.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasData/price/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-data/price.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasEnvironment///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-environment/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasEnvironment/coins/#xyz.mcxross.ksui.core.model.AccountAddress/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-environment/coins.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasEnvironment/context/#xyz.mcxross.ksui.core.model.AccountAddress/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-environment/context.html
+$dokka.location:xyz.mcxross.ksui.core.model/GasEnvironment/simulate/#xyz.mcxross.ksui.core.model.TransactionData/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-environment/simulate.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData.Companion/new/#xyz.mcxross.ksui.core.ptb.ProgrammableTransaction#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TransactionExpiration/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/-companion/new.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/index.html
@@ -417,9 +485,16 @@ $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData/GasLessTransa
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData/expiration/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/expiration.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData/kind/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/kind.html
 $dokka.location:xyz.mcxross.ksui.core.model/GasLessTransactionData/sender/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-gas-less-transaction-data/sender.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings/Holdings/#kotlin.String#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/-holdings.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings/addressBalance/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/address-balance.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings/coinObjects/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/coin-objects.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings/coinType/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/coin-type.html
+$dokka.location:xyz.mcxross.ksui.core.model/Holdings/total/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-holdings/total.html
 $dokka.location:xyz.mcxross.ksui.core.model/IndexerConfig///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-indexer-config/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/IndexerConfig/IndexerConfig/#kotlin.collections.Map[kotlin.String,kotlin.Any]?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-indexer-config/-indexer-config.html
 $dokka.location:xyz.mcxross.ksui.core.model/IndexerConfig/headers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-indexer-config/headers.html
+$dokka.location:xyz.mcxross.ksui.core.model/IndexerConfig/toString/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-indexer-config/to-string.html
 $dokka.location:xyz.mcxross.ksui.core.model/Intent.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-intent/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/Intent.Companion/personalMessage/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-intent/-companion/personal-message.html
 $dokka.location:xyz.mcxross.ksui.core.model/Intent.Companion/suiApp/#xyz.mcxross.ksui.core.model.IntentScope/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-intent/-companion/sui-app.html
@@ -634,8 +709,11 @@ $dokka.location:xyz.mcxross.ksui.core.model/SenderSignedTransaction/SenderSigned
 $dokka.location:xyz.mcxross.ksui.core.model/SenderSignedTransaction/intentMessage/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sender-signed-transaction/intent-message.html
 $dokka.location:xyz.mcxross.ksui.core.model/SenderSignedTransaction/txSignatures/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sender-signed-transaction/tx-signatures.html
 $dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/SponsoredTransactionPolicy/#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress?#xyz.mcxross.ksui.core.model.Digest?#[Error type: Unresolved type for ULong]?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/-sponsored-transaction-policy.html
 $dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/SponsoredTransactionPolicy/#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/-sponsored-transaction-policy.html
+$dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/expectedChain/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/expected-chain.html
 $dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/expectedSponsor/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/expected-sponsor.html
+$dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/maxExpirationEpochs/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/max-expiration-epochs.html
 $dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/maxGasBudget/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/max-gas-budget.html
 $dokka.location:xyz.mcxross.ksui.core.model/SponsoredTransactionPolicy/maxGasPrice/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sponsored-transaction-policy/max-gas-price.html
 $dokka.location:xyz.mcxross.ksui.core.model/StructTag.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-struct-tag/-companion/index.html
@@ -656,6 +734,8 @@ $dokka.location:xyz.mcxross.ksui.core.model/SuiApiType/values/#/PointingToDeclar
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/SuiConfig/#xyz.mcxross.ksui.core.model.SuiSettings?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/-sui-config.html
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/clientConfig/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/client-config.html
+$dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/clientResource/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/client-resource.html
+$dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/close/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/close.html
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/faucet/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/faucet.html
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/faucetConfig/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/faucet-config.html
 $dokka.location:xyz.mcxross.ksui.core.model/SuiConfig/fullNode/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-sui-config/full-node.html
@@ -733,6 +813,7 @@ $dokka.location:xyz.mcxross.ksui.core.model/TransactionData.V1/sender/#/Pointing
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionData///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionDataComposer///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data-composer/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionDataComposer/programmable/#xyz.mcxross.ksui.core.model.AccountAddress#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]#xyz.mcxross.ksui.core.ptb.ProgrammableTransaction#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data-composer/programmable.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionDataComposer/programmable/#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.ptb.ProgrammableTransaction#xyz.mcxross.ksui.core.model.GasConfig#xyz.mcxross.ksui.core.model.GasEnvironment/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data-composer/programmable.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionDataComposer/programmableAllowSponsor/#xyz.mcxross.ksui.core.model.AccountAddress#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]#xyz.mcxross.ksui.core.ptb.ProgrammableTransaction#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data-composer/programmable-allow-sponsor.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionDataComposer/withGasCoinsAllowSponsor/#xyz.mcxross.ksui.core.ptb.TransactionKind#xyz.mcxross.ksui.core.model.AccountAddress#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectReference]#[Error type: Unresolved type for ULong]#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-data-composer/with-gas-coins-allow-sponsor.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionDigest///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-digest/index.html
@@ -742,6 +823,23 @@ $dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Epoch///Pointi
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Epoch/Epoch/#xyz.mcxross.ksui.core.model.Epoch/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-epoch/-epoch.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Epoch/epoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-epoch/epoch.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.None///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-none/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/ValidDuring/#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#xyz.mcxross.ksui.core.model.Digest#[Error type: Unresolved type for UInt]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/-valid-during.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/chain/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/chain.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/maxEpoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/max-epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/maxTimestamp/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/max-timestamp.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/minEpoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/min-epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/minTimestamp/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/min-timestamp.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.ValidDuring/nonce/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-valid-during/nonce.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/index.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/Validity/#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#[Error type: Unresolved type for ULong]?#xyz.mcxross.ksui.core.model.Digest#[Error type: Unresolved type for UInt]#xyz.mcxross.ksui.core.model.AllowedProposers?/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/-validity.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/allowedProposers/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/allowed-proposers.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/chain/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/chain.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/maxEpoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/max-epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/maxTimestamp/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/max-timestamp.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/minEpoch/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/min-epoch.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/minTimestamp/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/min-timestamp.html
+$dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration.Validity/nonce/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/-validity/nonce.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionExpiration///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-expiration/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionFilter.ChangedObject///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-filter/-changed-object/index.html
 $dokka.location:xyz.mcxross.ksui.core.model/TransactionFilter.ChangedObject/ChangedObject/#xyz.mcxross.ksui.core.model.ObjectId/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.model/-transaction-filter/-changed-object/-changed-object.html
@@ -848,6 +946,9 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniqueObject/index
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniquePure///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-pure/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniquePure/ForcedNonUniquePure/#kotlin.Int/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-pure/-forced-non-unique-pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniquePure/index/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-pure/--index--.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniqueWithdrawal///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-withdrawal/index.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniqueWithdrawal/ForcedNonUniqueWithdrawal/#kotlin.Int/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-withdrawal/-forced-non-unique-withdrawal.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.ForcedNonUniqueWithdrawal/index/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-forced-non-unique-withdrawal/--index--.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.Pure///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-pure/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.Pure/Pure/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-pure/-pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/BuilderArg.Pure/data/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-builder-arg/-pure/data.html
@@ -884,8 +985,6 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/Command.Upgrade/modules/#/PointingToDe
 $dokka.location:xyz.mcxross.ksui.core.ptb/Command.Upgrade/packageId/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-command/-upgrade/package-id.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/Command.Upgrade/upgradeTicket/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-command/-upgrade/upgrade-ticket.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/Command///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-command/index.html
-$dokka.location:xyz.mcxross.ksui.core.ptb/Command/Command/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-command/-command.html
-$dokka.location:xyz.mcxross.ksui.core.ptb/Command/list/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-command/list.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/MakeMoveVecScope///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-make-move-vec-scope/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/MakeMoveVecScope/typeTag/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-make-move-vec-scope/type-tag.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/MakeMoveVecScope/values/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-make-move-vec-scope/values.html
@@ -907,6 +1006,7 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransaction///PointingToDe
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransaction/ProgrammableTransaction/#kotlin.collections.List[xyz.mcxross.ksui.core.model.CallArg]#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Command]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction/-programmable-transaction.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransaction/commands/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction/commands.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransaction/inputs/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction/inputs.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder.Companion///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/-companion/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/ProgrammableTransactionBuilder/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/-programmable-transaction-builder.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/address/#kotlin.String/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/address.html
@@ -919,6 +1019,7 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/clock/#
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/denyList/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/deny-list.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/input/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/input.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/input/#kotlin.ByteArray#kotlin.Boolean/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/input.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/list/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/list.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/makeMoveVec/#xyz.mcxross.ksui.core.model.TypeTag?#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Argument]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/make-move-vec.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/mergeCoins/#xyz.mcxross.ksui.core.ptb.Argument#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Argument]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/merge-coins.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/moveCall/#kotlin.String#kotlin.collections.List[xyz.mcxross.ksui.core.model.TypeTag]#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Argument]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/move-call.html
@@ -928,10 +1029,18 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/publish
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/pure/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/pure/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/random/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/random.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/sendBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/send-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/sendBalanceToAddressBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/send-balance-to-address-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/sendCoinToAddressBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/send-coin-to-address-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/sendCoinToBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/send-coin-to-balance.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/splitCoins/#xyz.mcxross.ksui.core.ptb.Argument#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Argument]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/split-coins.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/system/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/system.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/transferBalance/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/transfer-balance.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/transferObjects/#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Argument]#xyz.mcxross.ksui.core.ptb.Argument/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/transfer-objects.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/upgrade/#kotlin.collections.List[kotlin.collections.List[kotlin.Byte]]#kotlin.collections.List[xyz.mcxross.ksui.core.model.ObjectId]#xyz.mcxross.ksui.core.model.ObjectId#xyz.mcxross.ksui.core.ptb.Argument/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/upgrade.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/withdrawBalance/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/withdraw-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/withdrawCoin/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/withdraw-coin.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionBuilder/withdrawal/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-builder/withdrawal.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionResolver///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-resolver/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionResolver/mutableInputIndexes/#kotlin.collections.List[xyz.mcxross.ksui.core.ptb.Command]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-resolver/mutable-input-indexes.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ProgrammableTransactionResolver/resolveObjects/#kotlin.collections.List[kotlin.String]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-programmable-transaction-resolver/resolve-objects.html
@@ -962,13 +1071,21 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/publish/#kotlin.Function1[xyz.m
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/pure/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/pure/#kotlin.ByteArray/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/pure.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/random/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/random.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/sendBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/send-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/sendBalanceToAddressBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/send-balance-to-address-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/sendCoinToAddressBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/send-coin-to-address-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/sendCoinToBalance/#xyz.mcxross.ksui.core.ptb.Argument#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/send-coin-to-balance.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/splitCoins/#kotlin.Function1[xyz.mcxross.ksui.core.ptb.SplitCoinsScope,kotlin.Unit]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/split-coins.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/system/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/system.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/transferBalance/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.AccountAddress#xyz.mcxross.ksui.core.model.TypeTag/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/transfer-balance.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/transferObjects/#kotlin.Function1[xyz.mcxross.ksui.core.ptb.TransferObjectsScope,kotlin.Unit]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/transfer-objects.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/unaryPlus/kotlin.String#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/unary-plus.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/unaryPlus/xyz.mcxross.ksui.core.model.TypeTag#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/unary-plus.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/unaryPlus/xyz.mcxross.ksui.core.ptb.Argument#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/unary-plus.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/upgrade/#kotlin.Function1[xyz.mcxross.ksui.core.ptb.UpgradeScope,kotlin.Unit]/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/upgrade.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/withdrawBalance/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/withdraw-balance.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/withdrawCoin/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/withdraw-coin.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/PtbDsl/withdrawal/#[Error type: Unresolved type for ULong]#xyz.mcxross.ksui.core.model.TypeTag#xyz.mcxross.ksui.core.model.FundsWithdrawalSource/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-ptb-dsl/withdrawal.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PublishScope///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-publish-scope/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PublishScope/bytes/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-publish-scope/bytes.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/PublishScope/dependencies/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-publish-scope/dependencies.html
@@ -979,6 +1096,7 @@ $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObject/objectId/#/PointingToDe
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObject/owner/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object/owner.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObject/version/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object/version.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObjectOwner.AddressOwner///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object-owner/-address-owner/index.html
+$dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObjectOwner.Immutable///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object-owner/-immutable/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObjectOwner.Shared///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object-owner/-shared/index.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObjectOwner.Shared/Shared/#kotlin.Long/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object-owner/-shared/-shared.html
 $dokka.location:xyz.mcxross.ksui.core.ptb/ResolvedObjectOwner.Shared/initialSharedVersion/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.ptb/-resolved-object-owner/-shared/initial-shared-version.html
@@ -1059,6 +1177,10 @@ $dokka.location:xyz.mcxross.ksui.core.serializer/DisassembledFieldSerializer///P
 $dokka.location:xyz.mcxross.ksui.core.serializer/DisassembledFieldSerializer/descriptor/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-disassembled-field-serializer/descriptor.html
 $dokka.location:xyz.mcxross.ksui.core.serializer/DisassembledFieldSerializer/deserialize/#kotlinx.serialization.encoding.Decoder/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-disassembled-field-serializer/deserialize.html
 $dokka.location:xyz.mcxross.ksui.core.serializer/DisassembledFieldSerializer/serialize/#kotlinx.serialization.encoding.Encoder#kotlin.Any/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-disassembled-field-serializer/serialize.html
+$dokka.location:xyz.mcxross.ksui.core.serializer/FundsWithdrawalArgSerializer///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-funds-withdrawal-arg-serializer/index.html
+$dokka.location:xyz.mcxross.ksui.core.serializer/FundsWithdrawalArgSerializer/descriptor/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-funds-withdrawal-arg-serializer/descriptor.html
+$dokka.location:xyz.mcxross.ksui.core.serializer/FundsWithdrawalArgSerializer/deserialize/#kotlinx.serialization.encoding.Decoder/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-funds-withdrawal-arg-serializer/deserialize.html
+$dokka.location:xyz.mcxross.ksui.core.serializer/FundsWithdrawalArgSerializer/serialize/#kotlinx.serialization.encoding.Encoder#xyz.mcxross.ksui.core.model.FundsWithdrawalArg/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-funds-withdrawal-arg-serializer/serialize.html
 $dokka.location:xyz.mcxross.ksui.core.serializer/GasDataSerializer///PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-gas-data-serializer/index.html
 $dokka.location:xyz.mcxross.ksui.core.serializer/GasDataSerializer/descriptor/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-gas-data-serializer/descriptor.html
 $dokka.location:xyz.mcxross.ksui.core.serializer/GasDataSerializer/deserialize/#kotlinx.serialization.encoding.Decoder/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.serializer/-gas-data-serializer/deserialize.html
@@ -1132,6 +1254,7 @@ $dokka.location:xyz.mcxross.ksui.core.util////PointingToDeclaration/-ksui core/
 $dokka.location:xyz.mcxross.ksui.core.util//FUNCTION/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-f-u-n-c-t-i-o-n.html
 $dokka.location:xyz.mcxross.ksui.core.util//LENGTH/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-l-e-n-g-t-h.html
 $dokka.location:xyz.mcxross.ksui.core.util//MAX_COMMANDS_IN_PTB/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-m-a-x_-c-o-m-m-a-n-d-s_-i-n_-p-t-b.html
+$dokka.location:xyz.mcxross.ksui.core.util//MAX_GAS_PAYMENT_OBJECTS/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-m-a-x_-g-a-s_-p-a-y-m-e-n-t_-o-b-j-e-c-t-s.html
 $dokka.location:xyz.mcxross.ksui.core.util//MODULE/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-m-o-d-u-l-e.html
 $dokka.location:xyz.mcxross.ksui.core.util//NetworkToChainId/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-network-to-chain-id.html
 $dokka.location:xyz.mcxross.ksui.core.util//NetworkToFaucetAPI/#/PointingToDeclaration/-ksui core/xyz.mcxross.ksui.core.util/-network-to-faucet-a-p-i.html

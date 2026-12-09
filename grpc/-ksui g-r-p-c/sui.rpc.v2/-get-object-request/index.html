@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -108,14 +108,44 @@
   <div class="breadcrumbs"><a href="../../../index.html">Ksui gRPC</a><span class="delimiter">/</span><a href="../index.html">sui.rpc.v2</a><span class="delimiter">/</span><span class="current">GetObjectRequest</span></div>
   <div class="cover ">
     <h1 class="cover"><span>Get</span><wbr></wbr><span>Object</span><wbr></wbr><span><span>Request</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">GetObjectRequest</a></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">GetObjectRequest</a></div><p class="paragraph">A request that resolves to a version where the object was deleted or wrapped fails with <code class="lang-kotlin">NOT_FOUND</code>, with reason <code class="lang-kotlin">OBJECT_REMOVED</code> when the server can find the removal.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
     <div class="tabs-section-body">
       <div data-togglable="PROPERTY">
         <h2 class="">Properties</h2>
-        <div class="table"><a data-name="-512610191%2FProperties%2F1820378888" anchor-label="objectId" id="-512610191%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+        <div class="table"><a data-name="1325401904%2FProperties%2F1820378888" anchor-label="atCheckpoint" id="1325401904%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="at-checkpoint.html"><span>at</span><wbr></wbr><span><span>Checkpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1325401904%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="at-checkpoint.html">atCheckpoint</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Set alone, return the object's state at the end of this checkpoint. An object deleted or wrapped at or before it (and not since unwrapped or re-created) is <code class="lang-kotlin">NOT_FOUND</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1973817321%2FProperties%2F1820378888" anchor-label="maxVersion" id="-1973817321%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="max-version.html"><span>max</span><wbr></wbr><span><span>Version</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1973817321%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="max-version.html">maxVersion</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Return the object's newest version at or below <code class="lang-kotlin">max_version</code>. Without <code class="lang-kotlin">at_checkpoint</code>, fullnodes read it from their live state and kv-rpc reads it at the highest checkpoint it has indexed; with it, both select among the versions up to the highest checkpoint they have indexed. Fails with <code class="lang-kotlin">NOT_FOUND</code> if there is none, or if the object was deleted or wrapped at that version. Mutually exclusive with <code class="lang-kotlin">version</code>; a request that sets both fails with <code class="lang-kotlin">INVALID_ARGUMENT</code>. Servers that prune object history fail with <code class="lang-kotlin">OUT_OF_RANGE</code> and reason <code class="lang-kotlin">BELOW_EARLIEST_AVAILABLE</code> for a version they no longer hold.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-512610191%2FProperties%2F1820378888" anchor-label="objectId" id="-512610191%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
           <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -170,7 +200,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="version.html">version</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Request a specific version of the object. If no version is specified, and the object is live, then the latest version of the object is returned.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="version.html">version</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Request a specific version of the object.</p></div></div></div>
                 </div>
               </div>
             </div>

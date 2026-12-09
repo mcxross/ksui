@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -109,7 +109,7 @@
   <div class="cover ">
     <h1 class="cover"><span><span>requests</span></span></h1>
   </div>
-  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="requests.html">requests</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-get-object-request/index.html">GetObjectRequest</a><span class="token operator">&gt;</span></div></div></div>
+  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="requests.html">requests</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../-get-object-request/index.html">GetObjectRequest</a><span class="token operator">&gt;</span></div><p class="paragraph">The objects to fetch. Each request carries its own <code class="lang-kotlin">version</code>, <code class="lang-kotlin">max_version</code> or <code class="lang-kotlin">at_checkpoint</code>, so a single batch may read different objects at different versions or checkpoints. Errors for individual objects, such as <code class="lang-kotlin">NOT_FOUND</code>, are reported per item in the response. A malformed request, such as one that sets both <code class="lang-kotlin">version</code> and <code class="lang-kotlin">max_version</code>, fails the whole batch with <code class="lang-kotlin">INVALID_ARGUMENT</code>. If any request sets <code class="lang-kotlin">at_checkpoint</code> or <code class="lang-kotlin">max_version</code> and the server cannot serve such reads, the whole batch fails as <code class="lang-kotlin">GetObjectRequest</code> describes for that field.</p></div></div>
 </div>
     <div class="footer">
         <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>

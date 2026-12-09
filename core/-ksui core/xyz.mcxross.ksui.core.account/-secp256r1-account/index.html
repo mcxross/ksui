@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -108,7 +108,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Ksui core</a><span class="delimiter">/</span><a href="../index.html">xyz.mcxross.ksui.core.account</a><span class="delimiter">/</span><span class="current">Secp256r1Account</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>Secp256r1Account</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Secp256r1Account</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a></span></span><span class="token punctuation">)</span> : <a href="../-account/index.html">Account</a></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Secp256r1Account</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a><span class="token punctuation">, </span></span><span class="parameter "><span class="token keyword">val </span>mnemonic<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span> : <a href="../-account/index.html">Account</a></div></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -125,7 +125,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a><span class="token punctuation">, </span></span><span class="parameter ">mnemonic<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a></span></span><span class="token punctuation">)</span></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a></span></span><span class="token punctuation">)</span></div><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">privateKey<span class="token operator">: </span><a href="../../xyz.mcxross.ksui.core.crypto/-secp256r1-private-key/index.html">Secp256r1PrivateKey</a><span class="token punctuation">, </span></span><span class="parameter ">mnemonic<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></span></span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>
@@ -178,7 +178,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">var </span><a href="mnemonic.html">mnemonic</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="mnemonic.html">mnemonic</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div></div></div>
                 </div>
               </div>
             </div>
@@ -217,7 +217,22 @@
       </div>
       <div data-togglable="FUNCTION">
         <h2 class="">Functions</h2>
-        <div class="table"><a data-name="-1814923094%2FFunctions%2F-854037239" anchor-label="sign" id="-1814923094%2FFunctions%2F-854037239" data-filterable-set=":ksui-core/commonMain"></a>
+        <div class="table"><a data-name="998229655%2FFunctions%2F-854037239" anchor-label="close" id="998229655%2FFunctions%2F-854037239" data-filterable-set=":ksui-core/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-core/commonMain" data-filterable-set=":ksui-core/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close.html"><span><span>close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="998229655%2FFunctions%2F-854037239"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-core/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">override </span><span class="token keyword">fun </span><a href="close.html"><span class="token function">close</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1814923094%2FFunctions%2F-854037239" anchor-label="sign" id="-1814923094%2FFunctions%2F-854037239" data-filterable-set=":ksui-core/commonMain"></a>
           <div class="table-row" data-filterable-current=":ksui-core/commonMain" data-filterable-set=":ksui-core/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">

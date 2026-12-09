@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -108,7 +108,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Ksui</a><span class="delimiter">/</span><a href="../index.html">xyz.mcxross.ksui</a><span class="delimiter">/</span><span class="current">Sui</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>Sui</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Sui</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator"> = </span>SuiConfig()<span class="token punctuation">, </span></span><span class="parameter ">makeDefault<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span> : <a href="../../xyz.mcxross.ksui.protocol/-coin/index.html">Coin</a>, <a href="../../xyz.mcxross.ksui.protocol/-events/index.html">Events</a>, <a href="../../xyz.mcxross.ksui.protocol/-governance/index.html">Governance</a>, <a href="../../xyz.mcxross.ksui.protocol/-general/index.html">General</a>, <a href="../../xyz.mcxross.ksui.protocol/-transaction/index.html">Transaction</a>, <a href="../../xyz.mcxross.ksui.protocol/-object/index.html">Object</a>, <a href="../../xyz.mcxross.ksui.protocol/-sns/index.html">Sns</a>, <a href="../../xyz.mcxross.ksui.protocol/-move/index.html">Move</a>, <a href="../../xyz.mcxross.ksui.protocol/-faucet/index.html">Faucet</a></div><p class="paragraph">The primary entry point for interacting with the Sui network.</p><p class="paragraph">This class provides a unified API surface by delegating to various specialized API clients (e.g., <code class="lang-kotlin">Coin</code>, <code class="lang-kotlin">Events</code>, <code class="lang-kotlin">Transaction</code>). This composition pattern allows for clean separation of concerns while offering a simple, cohesive interface.</p><p class="paragraph">Upon instantiation, this class can automatically configure a default, globally-accessible client instance via the <a href="../-sui-kit/index.html">SuiKit</a> object. This enables the use of convenient top-level functions like <code class="lang-kotlin">ptb { ... }</code> without needing to pass the client instance explicitly.</p><h4 class="">Parameters</h4><div class="table"><div class="table-row" data-filterable-current=":ksui/commonMain" data-filterable-set=":ksui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span><span>config</span></span></u></div></span></div><div><div class="title"><p class="paragraph">The SuiConfig used to configure the connection and behavior of all underlying API clients.</p></div></div></div></div><div class="table-row" data-filterable-current=":ksui/commonMain" data-filterable-set=":ksui/commonMain"><div class="main-subrow keyValue "><div class=""><span class="inline-flex"><div><u><span>make</span><wbr></wbr><span><span>Default</span></span></u></div></span></div><div><div class="title"><p class="paragraph">If <code class="lang-kotlin">true</code>, this instance will be set as the default client in <a href="../-sui-kit/index.html">SuiKit</a>, making it available for global functions. This is useful for setting up a primary client at application startup. Set to <code class="lang-kotlin">false</code> to create a temporary or secondary client without overwriting the default.</p></div></div></div></div></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui/commonMain"><div class="symbol monospace"><span class="token keyword">class </span><a href="index.html">Sui</a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator"> = </span>SuiConfig()<span class="token punctuation">, </span></span><span class="parameter ">makeDefault<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span> : <a href="../../xyz.mcxross.ksui.protocol/-coin/index.html">Coin</a>, <a href="../../xyz.mcxross.ksui.protocol/-events/index.html">Events</a>, <a href="../../xyz.mcxross.ksui.protocol/-governance/index.html">Governance</a>, <a href="../../xyz.mcxross.ksui.protocol/-general/index.html">General</a>, <a href="../../xyz.mcxross.ksui.protocol/-transaction/index.html">Transaction</a>, <a href="../../xyz.mcxross.ksui.protocol/-object/index.html">Object</a>, <a href="../../xyz.mcxross.ksui.protocol/-sns/index.html">Sns</a>, <a href="../../xyz.mcxross.ksui.protocol/-move/index.html">Move</a>, <a href="../../xyz.mcxross.ksui.protocol/-faucet/index.html">Faucet</a></div></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button></div>
@@ -126,6 +126,25 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui/commonMain"><div class="symbol monospace"><span class="token keyword">constructor</span><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">config<span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator"> = </span>SuiConfig()<span class="token punctuation">, </span></span><span class="parameter ">makeDefault<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="">Functions</h2>
+        <div class="table"><a data-name="-437867684%2FFunctions%2F-2062613305" anchor-label="close" id="-437867684%2FFunctions%2F-2062613305" data-filterable-set=":ksui/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui/commonMain" data-filterable-set=":ksui/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="close.html"><span><span>close</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-437867684%2FFunctions%2F-2062613305"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui/commonMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="close.html"><span class="token function">close</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span></div></div></div>
                 </div>
               </div>
             </div>

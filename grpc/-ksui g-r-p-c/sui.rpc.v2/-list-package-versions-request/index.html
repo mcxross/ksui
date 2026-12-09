@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -108,14 +108,59 @@
   <div class="breadcrumbs"><a href="../../../index.html">Ksui gRPC</a><span class="delimiter">/</span><a href="../index.html">sui.rpc.v2</a><span class="delimiter">/</span><span class="current">ListPackageVersionsRequest</span></div>
   <div class="cover ">
     <h1 class="cover"><span>List</span><wbr></wbr><span>Package</span><wbr></wbr><span>Versions</span><wbr></wbr><span><span>Request</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">ListPackageVersionsRequest</a></div></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">ListPackageVersionsRequest</a></div><p class="paragraph">Servers without the indexes this method needs fail it with <code class="lang-kotlin">UNIMPLEMENTED</code> and reason <code class="lang-kotlin">NOT_SERVED_HERE</code>. Servers may fail any <code class="lang-kotlin">ListPackageVersions</code> request with <code class="lang-kotlin">UNAVAILABLE</code> and reason <code class="lang-kotlin">NOT_READY</code> while they rebuild history after restoring from a snapshot.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
     <div class="tabs-section-body">
       <div data-togglable="PROPERTY">
         <h2 class="">Properties</h2>
-        <div class="table"><a data-name="1273725180%2FProperties%2F1820378888" anchor-label="packageId" id="1273725180%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+        <div class="table"><a data-name="17239674%2FProperties%2F1820378888" anchor-label="endCheckpoint" id="17239674%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="end-checkpoint.html"><span>end</span><wbr></wbr><span><span>Checkpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="17239674%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="end-checkpoint.html">endCheckpoint</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. End of the checkpoint range to list (exclusive): only versions published before this checkpoint. Below <code class="lang-kotlin">start_checkpoint</code> it fails with <code class="lang-kotlin">INVALID_ARGUMENT</code>; equal to it, the range lists nothing and is never refused as pruned. If unset, the range ends at the highest checkpoint the server has indexed. In a request with no lower bound of its own (no <code class="lang-kotlin">start_checkpoint</code> and no <code class="lang-kotlin">after</code> cursor), an <code class="lang-kotlin">end_checkpoint</code> at or below the lowest checkpoint the server can list every publish from fails with <code class="lang-kotlin">OUT_OF_RANGE</code> and reason <code class="lang-kotlin">BELOW_EARLIEST_AVAILABLE</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1260781376%2FProperties%2F1820378888" anchor-label="endVersion" id="-1260781376%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="end-version.html"><span>end</span><wbr></wbr><span><span>Version</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1260781376%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="end-version.html">endVersion</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. End of the version range to list (exclusive). Intersects with every other bound. Below <code class="lang-kotlin">start_version</code> it fails with <code class="lang-kotlin">INVALID_ARGUMENT</code>; equal to it, the range lists nothing. Must be unset when <code class="lang-kotlin">package_id</code> is unset.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-270434049%2FProperties%2F1820378888" anchor-label="options" id="-270434049%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="options.html"><span><span>options</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-270434049%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="options.html">options</a><span class="token operator">: </span><a href="../-query-options/index.html">QueryOptions</a></div><div class="brief "><p class="paragraph">Optional. Cursor paging (see <code class="lang-kotlin">QueryOptions</code>). A request with <code class="lang-kotlin">package_id</code> unset, or with <code class="lang-kotlin">start_version</code>, <code class="lang-kotlin">end_version</code>, <code class="lang-kotlin">start_checkpoint</code> or <code class="lang-kotlin">end_checkpoint</code> set, pages this way even without <code class="lang-kotlin">options</code>. <code class="lang-kotlin">page_size</code> and <code class="lang-kotlin">page_token</code> must then be unset. Every response sets <code class="lang-kotlin">end</code> and never <code class="lang-kotlin">next_page_token</code>. Servers that predate these fields ignore them and never set <code class="lang-kotlin">end</code>.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1273725180%2FProperties%2F1820378888" anchor-label="packageId" id="1273725180%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
           <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
             <div class="main-subrow keyValue ">
               <div class=""><span class="inline-flex">
@@ -125,7 +170,7 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="package-id.html">packageId</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Required. The <code class="lang-kotlin">storage_id</code> of any version of the package.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="package-id.html">packageId</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a><span class="token operator">?</span></div><div class="brief "><p class="paragraph">The <code class="lang-kotlin">storage_id</code> of any version of a package, to list the versions of that package's upgrade lineage. When unset, the request lists the versions of every package by publish checkpoint (see <code class="lang-kotlin">options</code>).</p></div></div></div>
                 </div>
               </div>
             </div>
@@ -171,6 +216,36 @@
               <div>
                 <div class="title">
                   <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">val </span><a href="index.html">ListPackageVersionsRequest</a><span class="token punctuation">.</span><a href="../presence.html">presence</a><span class="token operator">: </span><a href="../-list-package-versions-request-presence/index.html">ListPackageVersionsRequestPresence</a></div><div class="brief "><p class="paragraph">Returns the field-presence view for this <a href="index.html">ListPackageVersionsRequest</a> instance.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-77879917%2FProperties%2F1820378888" anchor-label="startCheckpoint" id="-77879917%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-checkpoint.html"><span>start</span><wbr></wbr><span><span>Checkpoint</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-77879917%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="start-checkpoint.html">startCheckpoint</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Start of the checkpoint range to list (inclusive): only versions published in this checkpoint or later. The listing covers the versions published in the range, not the packages' state at one checkpoint. Intersects with every other bound. Unless the range is empty, servers that prune history fail with <code class="lang-kotlin">OUT_OF_RANGE</code> and reason <code class="lang-kotlin">BELOW_EARLIEST_AVAILABLE</code> for a checkpoint below the lowest one they can list every publish from, unless an <code class="lang-kotlin">after</code> cursor bounds the listing at or above that checkpoint.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="934635591%2FProperties%2F1820378888" anchor-label="startVersion" id="934635591%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="start-version.html"><span>start</span><wbr></wbr><span><span>Version</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="934635591%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="start-version.html">startVersion</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Optional. Start of the version range to list (inclusive). Intersects with every other bound. Must be unset when <code class="lang-kotlin">package_id</code> is unset.</p></div></div></div>
                 </div>
               </div>
             </div>

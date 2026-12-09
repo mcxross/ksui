@@ -46,7 +46,7 @@
         </button>
         <div class="navigation-controls--break ui-kit_mobile-only"></div>
         <div class="library-version" id="library-version">
-3.0.0        </div>
+3.1.0        </div>
         <div class="navigation-controls">
         <div class="filter-section filter-section_loading" id="filter-section">
                 <button class="platform-tag platform-selector common-like" data-active=""
@@ -108,7 +108,7 @@
   <div class="breadcrumbs"><a href="../../../index.html">Ksui gRPC</a><span class="delimiter">/</span><a href="../index.html">sui.rpc.v2</a><span class="delimiter">/</span><span class="current">Watermark</span></div>
   <div class="cover ">
     <h1 class="cover"><span><span>Watermark</span></span></h1>
-    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">Watermark</a></div><p class="paragraph">Progress marker for a query scan. Carried on every response frame, whether or not the frame delivers a matching item. Watermarks never regress in the requested ordering, but consecutive frames may carry the same watermark when additional work does not advance the safe resume frontier.</p></div></div>
+    <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">Watermark</a></div><p class="paragraph">Progress of a scan, carried on every response frame, whether or not the frame delivers a matching item. Watermarks never regress in the requested ordering, but consecutive frames may carry the same watermark when additional work does not advance the safe resume frontier.</p><p class="paragraph">A watermark has two parts:</p><ul><li><p class="paragraph">The resume point, in two forms: <code class="lang-kotlin">cursor</code>, opaque, for the server, and <code class="lang-kotlin">cursor_position</code>, in ledger coordinates, for clients to order frames and drop duplicates.</p></li><li><p class="paragraph">Coverage: <code class="lang-kotlin">checkpoint</code>, the boundary checkpoint the scan has proven fully covered. It trails the resume point.</p></li></ul><p class="paragraph">To continue in the same direction, set the request's start (ascending) or end (descending) at <code class="lang-kotlin">cursor_position</code>. To read in the other direction, set the other bound at <code class="lang-kotlin">cursor_position</code> from a frame without an item; from a frame with an item, start a page after the item at its key with the finest index incremented, or end a page before it at its key. In both cases pass <code class="lang-kotlin">cursor</code> as <code class="lang-kotlin">options.after</code> with a start and as <code class="lang-kotlin">options.before</code> with an end.</p><p class="paragraph">For example, with <code class="lang-kotlin">after = A</code>, <code class="lang-kotlin">before = B</code>, <code class="lang-kotlin">ordering = DESCENDING</code>, and <code class="lang-kotlin">limit = N</code>, the response contains up to N matching items in descending order from the interval <code class="lang-kotlin">(A, B)</code>. If the response ends with <code class="lang-kotlin">QUERY_END_REASON_ITEM_LIMIT</code>, resume by keeping <code class="lang-kotlin">after = A</code> and setting <code class="lang-kotlin">before</code> to the last <code class="lang-kotlin">Watermark.cursor</code> received. That cursor is the lowest position reached in ledger order, so it becomes the next exclusive upper bound.</p></div></div>
   </div>
   <div class="tabbedcontent">
     <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
@@ -140,7 +140,22 @@
                   </span></span></div>
               <div>
                 <div class="title">
-                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="cursor.html">cursor</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Opaque cursor at this scan position. Set on every watermark. Use as <code class="lang-kotlin">options.after</code> (ascending) or <code class="lang-kotlin">options.before</code> (descending) on the next request to resume from here. The most recently received cursor is always the safe resume point.</p></div></div></div>
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="cursor.html">cursor</a><span class="token operator">: </span><span data-unresolved-link="/&amp;lt;Error class: unknown class&amp;gt;///PointingToDeclaration/">&lt;Error class: unknown class&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Opaque cursor at the resume point. Set on every watermark. Use as <code class="lang-kotlin">options.after</code> (ascending) or <code class="lang-kotlin">options.before</code> (descending) on the next request to resume from here. The most recently received cursor is always the safe resume point.</p></div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="739895440%2FProperties%2F1820378888" anchor-label="cursorPosition" id="739895440%2FProperties%2F1820378888" data-filterable-set=":ksui-grpc/commonMain"></a>
+          <div class="table-row" data-filterable-current=":ksui-grpc/commonMain" data-filterable-set=":ksui-grpc/commonMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="cursor-position.html"><span>cursor</span><wbr></wbr><span><span>Position</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="739895440%2FProperties%2F1820378888"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted " data-platform-hinted="data-platform-hinted"><div class="content sourceset-dependent-content" data-active="" data-togglable=":ksui-grpc/commonMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="cursor-position.html">cursorPosition</a><span class="token operator">: </span><a href="../-ledger-position/index.html">LedgerPosition</a></div><div class="brief "><p class="paragraph">The resume point in ledger coordinates. Set on every watermark by servers that support it.</p></div></div></div>
                 </div>
               </div>
             </div>
