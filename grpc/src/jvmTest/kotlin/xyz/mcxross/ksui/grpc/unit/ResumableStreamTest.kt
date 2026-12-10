@@ -1,5 +1,6 @@
 package xyz.mcxross.ksui.grpc.unit
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.collections.shouldBeStrictlyIncreasing
 import io.kotest.matchers.ints.shouldBeGreaterThan
@@ -190,5 +191,34 @@ class ResumableStreamTest :
         .errors!!
         .single()
         .extensions!!["code"] shouldBe "UNAVAILABLE"
+    }
+
+    "downstream collector exceptions propagate without SafeCollector errors" {
+      val ledger = FakeLedger(tip = 100u).apply { failSubscriptionsAfterFrames = 1 }
+      val thrown =
+        shouldThrow<IllegalArgumentException> {
+          ledger.withClient { client ->
+            runBlocking {
+              withTimeout(10.seconds) {
+                client.checkpointStream(retry = FAST_RETRY).collect {
+                  throw IllegalArgumentException("downstream boom")
+                }
+              }
+            }
+          }
+        }
+      thrown.message shouldBe "downstream boom"
+    }
+
+    "repeated reconnect and take(n) cancellation never hits a SafeCollector race" {
+      repeat(10) {
+        val ledger =
+          FakeLedger(tip = 100u, frameDelay = 1.milliseconds).apply {
+            failSubscriptionsAfterFrames = 4
+            checkpointsBetweenSubscriptions = 6u
+          }
+        val frames = ledger.withClient { it.checkpointStream(retry = FAST_RETRY).frames(40) }
+        frames.numbers shouldBe (100uL until 140uL).toList()
+      }
     }
   })

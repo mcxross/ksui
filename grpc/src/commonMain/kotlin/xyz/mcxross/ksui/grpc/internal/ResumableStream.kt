@@ -3,12 +3,14 @@ package xyz.mcxross.ksui.grpc.internal
 import com.google.protobuf.kotlin.FieldMask
 import kotlin.time.Duration
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.produceIn
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcStatusException
@@ -97,7 +99,7 @@ internal fun <Live, Scan, T : Any> resumableStream(
   source: StreamSource<Live, Scan, T>,
   resumeFrom: StreamPosition?,
   retry: StreamRetryPolicy,
-): Flow<Result<StreamFrame<T>, SuiError>> = flow {
+): Flow<Result<StreamFrame<T>, SuiError>> = channelFlow {
   var position = resumeFrom
   var failures = 0
   while (true) {
@@ -114,7 +116,7 @@ internal fun <Live, Scan, T : Any> resumableStream(
           val from = position
           if (from != null && from < liveStart) {
             replay(source, from, liveStart, retry) { frame ->
-              emit(Result.Ok(frame))
+              send(Result.Ok(frame))
               position = frame.resumeFrom
             }
           }
@@ -122,7 +124,7 @@ internal fun <Live, Scan, T : Any> resumableStream(
           suspend fun deliver(frame: Positioned<T>) {
             val current = position
             if (current != null && frame.after <= current) return
-            emit(Result.Ok(StreamFrame(frame.item, frame.after, replayed = false)))
+            send(Result.Ok(StreamFrame(frame.item, frame.after, replayed = false)))
             position = frame.after
           }
           deliver(first)
@@ -132,15 +134,17 @@ internal fun <Live, Scan, T : Any> resumableStream(
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
+        coroutineContext.ensureActive()
         e
       }
     if (!error.isRetryable() || failures >= retry.maxAttempts) {
-      emit(Result.Err(error.toSuiError()))
-      return@flow
+      send(Result.Err(error.toSuiError()))
+      return@channelFlow
     }
     delay(retry.backoff(failures++))
   }
 }
+  .buffer(Channel.RENDEZVOUS)
 
 private suspend fun <Live, Scan, T : Any> replay(
   source: StreamSource<Live, Scan, T>,
