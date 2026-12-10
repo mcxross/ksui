@@ -9,7 +9,7 @@ across Android, iOS, JS, JVM, and native Kotlin targets.
 [![Kotlin Version](https://img.shields.io/badge/Kotlin-v2.4.10-B125EA?logo=kotlin)](https://kotlinlang.org)
 [![Docs Publish](https://github.com/mcxross/ksui/actions/workflows/docs-publish.yml/badge.svg)](https://github.com/mcxross/ksui/actions/workflows/docs-publish.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/xyz.mcxross.ksui/ksui)](https://search.maven.org/artifact/xyz.mcxross.ksui/ksui)
-![Snapshot](https://img.shields.io/nexus/s/xyz.mcxross.ksui/ksui?server=https%3A%2F%2Fs01.oss.sonatype.org&label=Snapshot)
+[![Snapshot](https://img.shields.io/maven-metadata/v?metadataUrl=https%3A%2F%2Fcentral.sonatype.com%2Frepository%2Fmaven-snapshots%2Fxyz%2Fmcxross%2Fksui%2Fksui%2Fmaven-metadata.xml&label=Snapshot&strategy=latestProperty)](https://central.sonatype.com/repository/maven-snapshots/xyz/mcxross/ksui/ksui/maven-metadata.xml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 ![badge-android](http://img.shields.io/badge/Platform-Android-brightgreen.svg?logo=android)
