@@ -1,5 +1,7 @@
+import com.vanniktech.maven.publish.DeploymentValidation
 import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.KotlinMultiplatform
+import com.vanniktech.maven.publish.SourcesJar
 import kotlinx.kover.gradle.plugin.dsl.CoverageUnit
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.api.tasks.testing.logging.TestLogEvent
@@ -161,7 +163,7 @@ mavenPublishing {
   configure(
     KotlinMultiplatform(
       javadocJar = JavadocJar.Dokka("dokkaGenerate"),
-      sourcesJar = true,
+      sourcesJar = SourcesJar.Sources(),
       androidVariantsToPublish = listOf("debug", "release"),
     ),
   )
@@ -193,7 +195,10 @@ mavenPublishing {
     }
   }
 
-  publishToMavenCentral(automaticRelease = true)
+  publishToMavenCentral(
+    automaticRelease = true,
+    validateDeployment = DeploymentValidation.PUBLISHED,
+  )
 
   signAllPublications()
 }

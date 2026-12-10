@@ -82,7 +82,7 @@ function publish_commit() {
     safe ./gradlew publishToMavenCentral
   else
     approve "Stable release, publishing to Maven Central..."
-    safe ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache
+    safe ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache --no-build-cache
   fi
 }
 

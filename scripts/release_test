@@ -94,7 +94,7 @@ function test_direct_stable_release_is_preserved() {
   grep -Fxq "generateApolloSources" "${log}" || fail "source generation was not preserved"
   grep -Fxq ":ksui-core:jvmTest :ksui:jvmTest :ksui-grpc:jvmTest" "${log}" ||
     fail "unit test gate was not executed"
-  grep -Fxq "publishAndReleaseToMavenCentral --no-configuration-cache" "${log}" ||
+  grep -Fxq "publishAndReleaseToMavenCentral --no-configuration-cache --no-build-cache" "${log}" ||
     fail "stable publication was not preserved"
 }
 

@@ -15,6 +15,7 @@ concurrency:
 jobs:
   release:
     runs-on: macos-latest
+    timeout-minutes: 90
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/snapshot'
     environment: Sonatype
     env:
