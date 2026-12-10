@@ -4,14 +4,13 @@ import com.google.protobuf.kotlin.FieldMask
 import kotlin.time.Duration
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.channelFlow
-import kotlinx.coroutines.flow.produceIn
+import kotlinx.coroutines.launch
 import kotlinx.rpc.grpc.GrpcStatusCode
 import kotlinx.rpc.grpc.GrpcStatusException
 import kotlinx.rpc.grpc.status
@@ -62,6 +61,12 @@ private const val LIVE_BUFFER = 8192
 
 private class StreamEndedException : Exception("The server ended the subscription")
 
+private sealed interface LiveEvent<out T> {
+  data class Item<T>(val value: T) : LiveEvent<T>
+
+  data class Failed(val error: Exception) : LiveEvent<Nothing>
+}
+
 private val RETRYABLE_CODES =
   setOf(
     GrpcStatusCode.UNAVAILABLE,
@@ -106,29 +111,53 @@ internal fun <Live, Scan, T : Any> resumableStream(
     val error: Exception =
       try {
         coroutineScope {
-          val live: ReceiveChannel<Live> = source.subscribe().buffer(LIVE_BUFFER).produceIn(this)
-          val opening = live.receiveCatching()
-          opening.exceptionOrNull()?.let { throw it }
-          val first = source.fromLive(opening.getOrNull() ?: throw StreamEndedException())
-          failures = 0
-
-          val liveStart = if (first.item != null) source.itemKey(first.after) else first.after
-          val from = position
-          if (from != null && from < liveStart) {
-            replay(source, from, liveStart, retry) { frame ->
-              send(Result.Ok(frame))
-              position = frame.resumeFrom
+          val live = Channel<LiveEvent<Live>>(LIVE_BUFFER)
+          val producer = launch {
+            try {
+              source.subscribe().collect { live.send(LiveEvent.Item(it)) }
+              live.close()
+            } catch (e: CancellationException) {
+              throw e
+            } catch (e: Exception) {
+              live.send(LiveEvent.Failed(e))
+              live.close()
             }
           }
+          try {
+            val first =
+              when (val opening = live.receiveCatching().getOrNull()) {
+                is LiveEvent.Item -> source.fromLive(opening.value)
+                is LiveEvent.Failed -> throw opening.error
+                null -> throw StreamEndedException()
+              }
+            failures = 0
 
-          suspend fun deliver(frame: Positioned<T>) {
-            val current = position
-            if (current != null && frame.after <= current) return
-            send(Result.Ok(StreamFrame(frame.item, frame.after, replayed = false)))
-            position = frame.after
+            val liveStart = if (first.item != null) source.itemKey(first.after) else first.after
+            val from = position
+            if (from != null && from < liveStart) {
+              replay(source, from, liveStart, retry) { frame ->
+                send(Result.Ok(frame))
+                position = frame.resumeFrom
+              }
+            }
+
+            suspend fun deliver(frame: Positioned<T>) {
+              val current = position
+              if (current != null && frame.after <= current) return
+              send(Result.Ok(StreamFrame(frame.item, frame.after, replayed = false)))
+              position = frame.after
+            }
+            deliver(first)
+            for (event in live) {
+              when (event) {
+                is LiveEvent.Item -> deliver(source.fromLive(event.value))
+                is LiveEvent.Failed -> throw event.error
+              }
+            }
+          } finally {
+            producer.cancel()
+            live.close()
           }
-          deliver(first)
-          for (message in live) deliver(source.fromLive(message))
         }
         StreamEndedException()
       } catch (e: CancellationException) {
